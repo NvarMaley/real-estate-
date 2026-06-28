@@ -18,7 +18,21 @@ Analyse + Plan + Prompt  →    Implémentation + Tests + PR   →    Review de 
 - **Cascade** review la PR et applique les corrections.
 - **`AGENTS.md`** (racine du projet) contient les règles lues automatiquement par Devin Local/Desktop.
 
----
+### Garde-fou automatique (obligatoire avant toute PR)
+
+Avant de soumettre un bloc, lancer :
+
+```
+python3 tools/validate_manual.py
+```
+
+Le script vérifie : footnotes (références ↔ ancres, numérotation continue),
+numéros de page séquentiels, présence de tous les sous-points `X.X.Z` du
+markdown pour les sections traitées, classes CSS valides, et signale les
+chiffres potentiellement non sourcés. La **CI GitHub Actions**
+(`.github/workflows/validate.yml`) relance ce contrôle sur chaque PR : une PR
+non conforme est bloquée. Exécuter avec `--strict` pour rendre les
+avertissements bloquants en local.
 
 ---
 
@@ -282,17 +296,21 @@ Chaque bloc = 2 à 3 sections du markdown → 2 à 4 pages HTML.
 | 15 | Section 1.5 (système social) + clôture Ch.1 | ✅ |
 | 16 | Opener Chapitre 2 | ✅ |
 | 17–18 | Section 2.1 (résidentiel, 13 sous-types) | ✅ |
-| 19–20 | Section 2.2 (bureaux) + 2.3 (retail) | 🔄 en cours |
-| 21–22 | Section 2.4 (logistique) + 2.5 (hôtellerie) | ⏳ |
-| 23–24 | Section 2.6 (santé) + 2.7 (alternatif) | ⏳ |
-| 25–26 | Section 2.8 (public) + 2.9 (tableau comparatif) | ⏳ |
+| 19 | Section 2.2 (bureaux, 11 sous-points) | ✅ |
+| 20 | Section 2.3 (retail, 12 sous-points) | ✅ |
+| 21 | Section 2.4 (logistique &amp; industriel, 14 sous-points) | ✅ |
+| 22 | Section 2.5 (hôtellerie &amp; tourisme, 13 sous-points) | ✅ |
+| 23 | Section 2.6 (santé, 13 sous-points) | ✅ |
+| 24 | Section 2.7 (alternatif, 13 sous-points) | ✅ |
+| 25 | Section 2.8 (public &amp; parapublic, 12 sous-points) | ✅ |
+| 26 | Section 2.9 (tableau comparatif 8×14) + clôture Ch.2 | ✅ |
 
 ---
 
 ## 9. NUMÉROTATION DES FOOTNOTES
 
-Dernière footnote utilisée : **n° 25** (Lex Weber, LRS RS 702 — page 18)  
-Prochaine footnote à utiliser : **n° 26**
+Dernière footnote utilisée : **n° 40** (Marché des data centers Suisse — page 24)  
+Prochaine footnote à utiliser : **n° 41**
 
 ---
 
@@ -315,12 +333,12 @@ Prochaine footnote à utiliser : **n° 26**
 
 ## 11. PROCHAINE TÂCHE IMMÉDIATE
 
-**Bloc 2 — Sections 2.2 et 2.3**
+**Chapitre 2 terminé** (sections 2.1 → 2.9, pages 16–26).
 
-**2.2 Immobilier de bureaux** (11 sous-points) :
-`prime, secondaires, flex, coworking, sièges, multi-locataires, mono-locataire, obsolètes, reconversion, télétravail, ESG`
+**Prochaine étape : Chapitre 3 — Histoire de l'habitat, de la ville et de la propriété** (page 27 et suivantes).
 
-**2.3 Immobilier commercial / retail** (12 sous-points) :
-`high street, centres commerciaux, retail parks, proximité, restauration, supermarchés, luxe, pieds d'immeuble, loyers fixes, loyers variables, e-commerce, flux piétons`
+Consulter `manuel-immobilier.md` (à partir de la ligne 330) pour les sections 3.1
+(Monde ancien), 3.2 (Moyen Âge), etc. Convertir chaque sous-point, sourcer chaque
+chiffre, lancer `python3 tools/validate_manual.py` avant la PR.
 
-Estimation : **2 pages** (page 19 pour 2.2, page 20 pour 2.3)
+Reprendre footnotes à **n° 41**, pages à **27**.
