@@ -242,6 +242,82 @@ def check_unsourced_figures(body: str) -> list[str]:
 
 
 # --------------------------------------------------------------------------- #
+# Avertissement — homogénéité de la densité rédactionnelle entre chapitres
+# --------------------------------------------------------------------------- #
+# Seuils calibrés sur les chapitres existants (densité ~650–730 mots / page).
+MIN_PAGE_WORDS = 450          # une page de contenu en dessous = page « bâclée »
+MIN_CHAPTER_MEAN = 550        # moyenne mots/page minimale par chapitre
+CHAPTER_MEAN_RATIO = 0.72     # un chapitre ne doit pas tomber sous 72 % du plus dense
+
+
+def _visible_words(segment: str) -> int:
+    txt = re.sub(r"<[^>]+>", " ", segment)
+    txt = re.sub(r"&[a-z]+;", " ", txt)
+    return len(re.sub(r"\s+", " ", txt).strip().split())
+
+
+def chapter_page_words(body: str) -> dict[int, list[tuple[int, int]]]:
+    """{n° chapitre: [(n° page, nombre de mots), ...]} pour les pages de contenu.
+
+    Les pages d'ouverture de chapitre (`chapter-opener`) et les pages
+    essentiellement tabulaires (`<table>`) sont exclues : leur faible volume de
+    prose est normal et fausserait la mesure de densité rédactionnelle."""
+    out: dict[int, list[tuple[int, int]]] = {}
+    for seg in re.split(r'<div class="page">', body)[1:]:
+        ch = re.search(r"Chapitre\s+(\d+)", seg)
+        if not ch:
+            continue
+        if "chapter-opener" in seg or "<table" in seg:
+            continue
+        page = re.search(r"<span>\s*Page\s+(\d+)\s*</span>", seg)
+        page_no = int(page.group(1)) if page else -1
+        out.setdefault(int(ch.group(1)), []).append((page_no, _visible_words(seg)))
+    return out
+
+
+def check_chapter_depth(body: str) -> tuple[list[str], list[str]]:
+    """Retourne (avertissements, lignes d'info) sur l'homogénéité de densité."""
+    warnings: list[str] = []
+    info: list[str] = []
+    data = chapter_page_words(body)
+    if not data:
+        return warnings, info
+
+    means: dict[int, float] = {}
+    for ch in sorted(data):
+        pages = data[ch]
+        mean = sum(w for _, w in pages) / len(pages)
+        means[ch] = mean
+        info.append(
+            f"  Chapitre {ch} : {len(pages)} page(s) de contenu, "
+            f"~{round(mean)} mots/page (min {min(w for _, w in pages)}, "
+            f"max {max(w for _, w in pages)})"
+        )
+        for page_no, w in pages:
+            if w < MIN_PAGE_WORDS:
+                warnings.append(
+                    f"[densité] page {page_no} (Ch.{ch}) trop peu développée : "
+                    f"{w} mots (< {MIN_PAGE_WORDS})"
+                )
+
+    richest = max(means.values())
+    for ch in sorted(means):
+        mean = means[ch]
+        if mean < MIN_CHAPTER_MEAN:
+            warnings.append(
+                f"[densité] Chapitre {ch} sous le seuil minimal : "
+                f"~{round(mean)} mots/page (< {MIN_CHAPTER_MEAN})"
+            )
+        elif mean < CHAPTER_MEAN_RATIO * richest:
+            warnings.append(
+                f"[densité] Chapitre {ch} nettement moins développé que les autres : "
+                f"~{round(mean)} mots/page (< {round(CHAPTER_MEAN_RATIO * 100)} % "
+                f"du plus dense, ~{round(richest)} mots/page)"
+            )
+    return warnings, info
+
+
+# --------------------------------------------------------------------------- #
 def main() -> int:
     ap = argparse.ArgumentParser(description="Validateur du manuel immobilier HTML")
     ap.add_argument("--html", default=DEFAULT_HTML)
@@ -263,6 +339,13 @@ def main() -> int:
     errors += check_css_classes(html)
 
     warnings = check_unsourced_figures(body)
+    depth_warnings, depth_info = check_chapter_depth(body)
+    warnings += depth_warnings
+
+    if depth_info:
+        print("\n📏 Densité rédactionnelle par chapitre :")
+        for line in depth_info:
+            print(line)
 
     if warnings:
         print(f"\n⚠️  {len(warnings)} avertissement(s) :")
