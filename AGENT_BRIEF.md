@@ -300,15 +300,17 @@ Chaque bloc = 2 à 3 sections du markdown → 2 à 4 pages HTML.
 | 20 | Section 2.3 (retail, 12 sous-points) | ✅ |
 | 21 | Section 2.4 (logistique &amp; industriel, 14 sous-points) | ✅ |
 | 22 | Section 2.5 (hôtellerie &amp; tourisme, 13 sous-points) | ✅ |
-| 23–24 | Section 2.6 (santé) + 2.7 (alternatif) | 🔄 prochaine |
-| 25–26 | Section 2.8 (public) + 2.9 (tableau comparatif) | ⏳ |
+| 23 | Section 2.6 (santé, 13 sous-points) | ✅ |
+| 24 | Section 2.7 (alternatif, 13 sous-points) | ✅ |
+| 25 | Section 2.8 (public &amp; parapublic, 12 sous-points) | ✅ |
+| 26 | Section 2.9 (tableau comparatif 8×14) + clôture Ch.2 | ✅ |
 
 ---
 
 ## 9. NUMÉROTATION DES FOOTNOTES
 
-Dernière footnote utilisée : **n° 38** (Lex Weber / résidences secondaires — page 22)  
-Prochaine footnote à utiliser : **n° 39**
+Dernière footnote utilisée : **n° 40** (Marché des data centers Suisse — page 24)  
+Prochaine footnote à utiliser : **n° 41**
 
 ---
 
@@ -331,10 +333,12 @@ Prochaine footnote à utiliser : **n° 39**
 
 ## 11. PROCHAINE TÂCHE IMMÉDIATE
 
-**Bloc 4 — Sections 2.6 et 2.7** (pages 23–24)
+**Chapitre 2 terminé** (sections 2.1 → 2.9, pages 16–26).
 
-Consulter `manuel-immobilier.md` pour la liste exacte des sous-points de 2.6
-(immobilier de santé) et 2.7 (immobilier alternatif). Convertir chaque sous-point,
-sourcer chaque chiffre, lancer `python3 tools/validate_manual.py` avant la PR.
+**Prochaine étape : Chapitre 3 — Histoire de l'habitat, de la ville et de la propriété** (page 27 et suivantes).
 
-Reprendre footnotes à **n° 39**, pages à **23**.
+Consulter `manuel-immobilier.md` (à partir de la ligne 330) pour les sections 3.1
+(Monde ancien), 3.2 (Moyen Âge), etc. Convertir chaque sous-point, sourcer chaque
+chiffre, lancer `python3 tools/validate_manual.py` avant la PR.
+
+Reprendre footnotes à **n° 41**, pages à **27**.
