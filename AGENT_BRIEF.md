@@ -304,13 +304,20 @@ Chaque bloc = 2 à 3 sections du markdown → 2 à 4 pages HTML.
 | 24 | Section 2.7 (alternatif, 13 sous-points) | ✅ |
 | 25 | Section 2.8 (public &amp; parapublic, 12 sous-points) | ✅ |
 | 26 | Section 2.9 (tableau comparatif 8×14) + clôture Ch.2 | ✅ |
+| 27 | Opener Chapitre 3 | ✅ |
+| 28 | Section 3.1 (monde ancien, 7 sous-points) | ✅ |
+| 29 | Section 3.2 (Moyen Âge, 10 sous-points) | ✅ |
+| 30 | Section 3.3 (Renaissance &amp; époque moderne, 7 sous-points) | ✅ |
+| 31 | Section 3.4 (Révolution industrielle, 11 sous-points) | ✅ |
+| 32 | Section 3.5 (XXe siècle, 11 sous-points) | ✅ |
+| 33 | Section 3.6 (XXIe siècle, 14 sous-points) + clôture Ch.3 | ✅ |
 
 ---
 
 ## 9. NUMÉROTATION DES FOOTNOTES
 
-Dernière footnote utilisée : **n° 40** (Marché des data centers Suisse — page 24)  
-Prochaine footnote à utiliser : **n° 41**
+Dernière footnote utilisée : **n° 41** (Taux de logements vacants Suisse 2024 — page 33)  
+Prochaine footnote à utiliser : **n° 42**
 
 ---
 
@@ -333,12 +340,13 @@ Prochaine footnote à utiliser : **n° 41**
 
 ## 11. PROCHAINE TÂCHE IMMÉDIATE
 
-**Chapitre 2 terminé** (sections 2.1 → 2.9, pages 16–26).
+**Chapitres 2 et 3 terminés** (pages 16–33).
 
-**Prochaine étape : Chapitre 3 — Histoire de l'habitat, de la ville et de la propriété** (page 27 et suivantes).
+**Prochaine étape : Chapitre 4 — Sociologie de l'immobilier** (page 34 et suivantes).
 
-Consulter `manuel-immobilier.md` (à partir de la ligne 330) pour les sections 3.1
-(Monde ancien), 3.2 (Moyen Âge), etc. Convertir chaque sous-point, sourcer chaque
-chiffre, lancer `python3 tools/validate_manual.py` avant la PR.
+Consulter `manuel-immobilier.md` (à partir de la ligne 410) pour les sections 4.1
+(classes sociales), 4.2 (modes de vie), 4.3 (culture), 4.4 (politique), 4.5 (éthique).
+Convertir chaque sous-point, sourcer chaque chiffre, lancer
+`python3 tools/validate_manual.py` avant la PR.
 
-Reprendre footnotes à **n° 41**, pages à **27**.
+Reprendre footnotes à **n° 42**, pages à **34**.
