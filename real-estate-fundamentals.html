@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate Fundamentals — Nvar Maley</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #1a2744;
+    --navy2:  #253560;
+    --gold:   #c9a227;
+    --gold2:  #f0c94a;
+    --sky:    #e8f4fd;
+    --mint:   #e6f7f2;
+    --cream:  #fdf8ef;
+    --blush:  #fef3f2;
+    --text:   #1a2744;
+    --muted:  #5a6a8a;
+    --line:   #e2e8f0;
+    --green:  #047857;
+    --red:    #b91c1c;
+    --orange: #c2410c;
+  }
+
+  body {
+    background: #dde3ec;
+    font-family: 'Lato', sans-serif;
+    font-size: 11pt;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  /* ─── PAGE ─── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 18mm 22mm 10mm;
+    margin: 0 auto 24px;
+    background: #fff;
+    box-shadow: 0 6px 32px rgba(0,0,0,.18);
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    background: linear-gradient(150deg, #0f1b38 0%, #1a2744 40%, #2d4a8a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+    overflow: hidden;
+  }
+  .cover-top {
+    padding: 14mm 22mm 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-size: 8pt;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42pt;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .cover h1 span { color: var(--gold2); }
+  .cover-sub {
+    font-size: 13pt;
+    color: rgba(255,255,255,.7);
+    font-weight: 300;
+    margin-bottom: 32px;
+    max-width: 130mm;
+  }
+  .cover-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 28px;
+  }
+  .cover-desc {
+    font-size: 10.5pt;
+    color: rgba(255,255,255,.6);
+    max-width: 120mm;
+    line-height: 1.6;
+  }
+  .cover-bottom {
+    background: rgba(0,0,0,.3);
+    padding: 10mm 22mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cover-author { color: #fff; }
+  .cover-author strong { font-size: 12pt; display: block; font-weight: 700; }
+  .cover-author span { font-size: 9pt; color: rgba(255,255,255,.5); }
+  .cover-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 28pt;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .cover-deco {
+    position: absolute;
+    right: -30mm;
+    top: 20mm;
+    width: 90mm;
+    height: 90mm;
+    border-radius: 50%;
+    border: 18px solid rgba(201,162,39,.15);
+  }
+  .cover-deco2 {
+    position: absolute;
+    right: 5mm;
+    top: 50mm;
+    width: 60mm;
+    height: 60mm;
+    border-radius: 50%;
+    border: 10px solid rgba(201,162,39,.1);
+  }
+
+  /* ─── PAGE HEADER ─── */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--navy);
+    margin-bottom: 20px;
+  }
+  .page-header .logo-text {
+    font-size: 8pt;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .page-header .page-info {
+    font-size: 8pt;
+    color: var(--muted);
+  }
+
+  /* ─── PAGE FOOTER ─── */
+  .page-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    padding-bottom: 4px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 7.5pt;
+    color: var(--muted);
+    gap: 12px;
+  }
+  .footnotes {
+    font-size: 7.5pt;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .footnotes p { margin-bottom: 2px; }
+  sup.ref a {
+    color: var(--navy2);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 7pt;
+  }
+
+  /* ─── TOC ─── */
+  .toc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22pt;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .toc-subtitle {
+    font-size: 9pt;
+    color: var(--muted);
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-part {
+    margin-bottom: 14px;
+  }
+  .toc-part-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .toc-part-num {
+    background: var(--navy);
+    color: #fff;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+  .toc-part-name {
+    font-weight: 700;
+    font-size: 10pt;
+    color: var(--navy);
+  }
+  .toc-chapters {
+    padding-left: 14px;
+    border-left: 2px solid var(--line);
+    margin-left: 6px;
+  }
+  .toc-ch {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 9pt;
+    color: var(--muted);
+    padding: 2px 0;
+    gap: 6px;
+  }
+  .toc-ch .dots { flex: 1; border-bottom: 1px dotted var(--line); margin: 0 4px; }
+  .toc-ch.active { color: var(--navy); font-weight: 700; }
+  .toc-ch.active .toc-ch-name::before {
+    content: "▶ ";
+    color: var(--gold);
+    font-size: 7pt;
+  }
+
+  /* ─── CHAPTER OPENER ─── */
+  .chapter-opener {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    color: #fff;
+    padding: 18mm 22mm;
+    margin: -18mm -22mm 0;
+    margin-bottom: 28px;
+  }
+  .chapter-part-tag {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold2);
+    margin-bottom: 8px;
+  }
+  .chapter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 11pt;
+    color: rgba(255,255,255,.5);
+    margin-bottom: 4px;
+  }
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26pt;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .chapter-intro {
+    font-size: 10.5pt;
+    color: rgba(255,255,255,.75);
+    max-width: 140mm;
+    line-height: 1.65;
+  }
+  .chapter-deco {
+    position: absolute;
+    right: 0; top: 0;
+    width: 40mm; height: 40mm;
+    background: rgba(255,255,255,.03);
+    border-radius: 0 0 0 100%;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    margin: 28px 0 18px;
+  }
+  .section-num {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17pt;
+    color: var(--navy);
+    font-weight: 700;
+    border-left: 4px solid var(--gold);
+    padding-left: 12px;
+    line-height: 1.25;
+  }
+  .section-lead {
+    font-size: 11pt;
+    color: var(--muted);
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  /* ─── SUB-SECTION ─── */
+  .sub-section {
+    margin: 22px 0;
+  }
+  .sub-num {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+  .sub-title {
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  /* ─── PROSE ─── */
+  p { margin-bottom: 10px; text-align: justify; hyphens: none; }
+
+  /* ─── CARDS ─── */
+  .card {
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    text-align: justify;
+    hyphens: none;
+  }
+  .card-def {
+    background: var(--sky);
+    border-left: 4px solid #2563eb;
+  }
+  .card-def .card-label {
+    font-size: 7.5pt; font-weight: 900; letter-spacing: 1px;
+    text-transform: uppercase; color: #2563eb; margin-bottom: 5px;
+  }
+  .card-key {
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+  }
+  .card-key .card-label {
+    font-size: 7.5pt; font-weight: 900; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 5px;
+  }
+  .card-example {
+    background: var(--mint);
+    border-left: 4px solid var(--green);
+  }
+  .card-example .card-label {
+    font-size: 7.5pt; font-weight: 900; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--green); margin-bottom: 5px;
+  }
+  .card-warning {
+    background: var(--blush);
+    border-left: 4px solid var(--red);
+  }
+  .card-warning .card-label {
+    font-size: 7.5pt; font-weight: 900; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 5px;
+  }
+
+  /* ─── GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 14px 0; }
+
+  .mini-card {
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 9.5pt;
+  }
+  .mini-card strong { display: block; font-size: 9pt; margin-bottom: 3px; }
+  .mc-blue { background: #dbeafe; color: #1e40af; }
+  .mc-gold { background: #fef3c7; color: #92400e; }
+  .mc-green { background: #d1fae5; color: #065f46; }
+  .mc-purple { background: #ede9fe; color: #5b21b6; }
+  .mc-red { background: #fee2e2; color: #991b1b; }
+  .mc-gray { background: #f1f5f9; color: #334155; }
+
+  /* ─── QUOTE ─── */
+  .pull-quote {
+    border-left: 5px solid var(--gold);
+    padding: 12px 18px;
+    margin: 18px 0;
+    background: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12pt;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+
+  /* ─── TABLE ─── */
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 9pt; }
+  th { background: var(--navy); color: #fff; padding: 7px 10px; text-align: left; font-size: 8.5pt; }
+  td { padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* ─── TRANSITION BRIDGE ─── */
+  .bridge {
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy2) 100%);
+    color: rgba(255,255,255,.85);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 9.5pt;
+    margin: 20px 0 0;
+    font-style: italic;
+  }
+  .bridge::before { content: "→ "; color: var(--gold2); font-style: normal; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 1 — COUVERTURE
+═══════════════════════════════════════════════════ -->
+<div class="page cover">
+  <div class="cover-deco"></div>
+  <div class="cover-deco2"></div>
+
+  <div class="cover-top">
+    <div class="cover-tag">Real Estate Society — HEC Lausanne</div>
+    <h1>Real Estate<br><span>Fundamentals</span></h1>
+    <div class="cover-sub">Le guide complet pour maîtriser les bases de l'immobilier</div>
+    <div class="cover-divider"></div>
+    <div class="cover-desc">
+      De la parcelle nue à l'immeuble de rendement — comprendre l'immobilier comme un système vivant qui relie le sol, la ville, le droit, la finance et la société.
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-author">
+      <strong>Nvar Maley</strong>
+      <span>Auteur &amp; Analyste Immobilier</span>
+    </div>
+    <div class="cover-year">2026</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 2 — TABLE DES MATIÈRES (1/2)
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Real Estate Fundamentals</span>
+    <span class="page-info">Nvar Maley · 2026</span>
+  </div>
+
+  <div class="toc-title">Table des matières</div>
+  <div class="toc-subtitle">17 parties · 60 chapitres · Les chapitres marqués ▶ sont développés dans ce volume.</div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie I</span><span class="toc-part-name">Comprendre l'immobilier comme système global</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch active"><span class="toc-ch-name">Ch. 1 — Qu'est-ce que l'immobilier ?</span><span class="dots"></span><span>4</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 2 — Les grandes typologies d'actifs immobiliers</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 3 — Histoire de l'habitat, de la ville et de la propriété</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 4 — Sociologie de l'immobilier</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 5 — Les acteurs suisses de l'immobilier</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie II</span><span class="toc-part-name">Sol, territoire, géographie et urbanisme</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 6 — Le terrain : origine de toute valeur immobilière</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 7 — Urbanisme, zones et constructibilité</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 8 — Géographie immobilière suisse</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 9 — Infrastructures, mobilité et valeur immobilière</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie III</span><span class="toc-part-name">Architecture, construction et gestion de projet</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 10 — Architecture et conception</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 11 — Matériaux, techniques et durabilité du bâtiment</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 12 — Chantier et gestion de projet</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 13 — Coûts de construction et économie du projet</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 14 — Comment visiter et inspecter physiquement un immeuble</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie IV</span><span class="toc-part-name">Droit immobilier suisse et international</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 15 — Droit de propriété et droits réels</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 16 — Droit du bail et gestion locative</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 17 — Permis, normes, sécurité et responsabilité</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 18 — PPE, copropriété et gouvernance d'immeuble</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 19 — Lex Koller et investissement étranger en Suisse</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie V</span><span class="toc-part-name">Finance immobilière, investissement et valorisation</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 20 — Fondements financiers de l'immobilier</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 21 — Financement immobilier</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 22 — Valorisation immobilière</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 23 — Investissement immobilier direct</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 24 — Investissement immobilier indirect</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 25 — Transaction immobilière de A à Z</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 26 — Gestion de portefeuille immobilier</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie VI</span><span class="toc-part-name">Économie immobilière, cycles et modèles théoriques</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 27 — Immobilier et macroéconomie</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 28 — Microéconomie immobilière</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 29 — Modèles théoriques immobiliers</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 30 — Urban economics avancée</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 31 — Logement et politiques publiques</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie VII</span><span class="toc-part-name">Comptabilité, fiscalité et structuration</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 32 — Comptabilité immobilière</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 33 — Fiscalité immobilière</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie VIII</span><span class="toc-part-name">Gestion, exploitation et stratégie immobilière</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 34 — Asset management immobilier</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 35 — Property management et facility management</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 36 — Marketing immobilier et commercialisation</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Real Estate Fundamentals · Nvar Maley · 2026</span>
+    <span>Page 2 / 3</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 3 — TABLE DES MATIÈRES (2/2)
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Real Estate Fundamentals</span>
+    <span class="page-info">Table des matières — suite</span>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie IX</span><span class="toc-part-name">Risques, assurance et due diligence</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 37 — Gestion des risques immobiliers</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 38 — Assurance immobilière</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 39 — Due diligence immobilière</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie X</span><span class="toc-part-name">ESG, durabilité, climat et santé publique</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 40 — Immobilier et climat</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 41 — Immobilier socialement durable</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie XI</span><span class="toc-part-name">Data, technologie, IA et PropTech</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 42 — Données immobilières</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 43 — PropTech, IA et futur du métier</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie XII</span><span class="toc-part-name">Psychologie, négociation et comportement humain</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 44 — Psychologie de l'investisseur immobilier</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 45 — Négociation immobilière</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie XIII</span><span class="toc-part-name">Immobilier international et géopolitique</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 46 — Comparer les marchés immobiliers internationaux</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 47 — Investir à l'étranger depuis la Suisse</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 48 — Géopolitique de l'immobilier</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 49 — Crises immobilières historiques et leçons à retenir</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie XIV</span><span class="toc-part-name">Gouvernance, conformité et éthique professionnelle</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 50 — Gouvernance immobilière</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 51 — Compliance, blanchiment et conflits d'intérêts</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie XV</span><span class="toc-part-name">Métiers de l'immobilier et carrière</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 52 — Les métiers de l'immobilier</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 53 — Comment parler avec les professionnels</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie XVI</span><span class="toc-part-name">Cas pratiques et outils professionnels</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 54 — Études de cas suisses</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 55 — Templates et checklists</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 56 — Formules et modèles financiers</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 57 — Glossaire immobilier</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 58 — Comment pitcher une opportunité immobilière</span><span class="dots"></span><span>—</span></div>
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 59 — Documents immobiliers à savoir lire</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="toc-part">
+    <div class="toc-part-label"><span class="toc-part-num">Partie XVII</span><span class="toc-part-name">Bibliographie, ressources et parcours de formation</span></div>
+    <div class="toc-chapters">
+      <div class="toc-ch"><span class="toc-ch-name">Ch. 60 — Bibliographie fondamentale</span><span class="dots"></span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Real Estate Fundamentals · Nvar Maley · 2026</span>
+    <span>Page 3 / 3</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 4 — CHAPITRE 1 OPENER
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="chapter-deco"></div>
+  <div class="chapter-opener">
+    <div class="chapter-part-tag">Partie I — Comprendre l'immobilier comme système global</div>
+    <div class="chapter-num">Chapitre 1</div>
+    <div class="chapter-title">Qu'est-ce que<br>l'immobilier ?</div>
+    <div class="chapter-intro">
+      Avant de comprendre comment investir, financer ou gérer un bien immobilier, il faut comprendre ce qu'est l'immobilier dans ses fondements. Cette question, apparemment simple, cache une réalité remarquablement complexe. L'immobilier, c'est à la fois une parcelle de terre, un bâtiment, un droit juridique, un revenu, une valeur patrimoniale — et surtout, un système vivant qui évolue avec les sociétés qui l'habitent.
+    </div>
+  </div>
+
+  <p>
+    Dans ce premier chapitre, nous allons poser les fondations conceptuelles sur lesquelles tout le reste du manuel s'appuiera. Nous n'apprendrons pas encore à valoriser un immeuble, ni à analyser un marché — cela viendra. Mais nous allons apprendre à voir l'immobilier avec précision : ce qu'il est, ce qu'il n'est pas, comment il se décompose, et pourquoi il est fondamentalement différent de tous les autres actifs.
+  </p>
+
+  <div class="pull-quote">
+    « L'immobilier n'est pas simplement un actif. C'est un fragment de territoire, encadré par la loi, habité par des individus, financé par des institutions, et façonné par l'histoire des sociétés. »
+  </div>
+
+  <p>
+    Ce chapitre est organisé autour de trois grandes questions : <strong>Qu'est-ce que l'immobilier dans sa définition générale ?</strong> Pourquoi est-ce un actif particulier ? Et en quoi l'immobilier est-il l'expression d'une dimension sociale, économique et politique bien au-delà de la simple brique et du béton ?
+  </p>
+
+  <div class="section-header" style="margin-top:24px;">
+    <div class="section-num">1.1</div>
+    <div class="section-title">Définition générale</div>
+    <div class="section-lead">Déconstruire l'évidence — ce que « immobilier » veut vraiment dire.</div>
+  </div>
+
+  <p>
+    Le mot immobilier vient du latin <em>immobilis</em> : ce qui ne peut pas être déplacé. C'est le premier élément fondateur : contrairement à une action, une obligation ou une voiture, un bien immobilier est ancré dans un lieu précis, pour toujours. Cette immobilité géographique n'est pas une contrainte technique — c'est la nature ontologique de l'actif. Elle explique tout : pourquoi les marchés sont locaux, pourquoi la valeur est si fortement influencée par le voisinage, et pourquoi l'immobilier ne peut pas être arbitré comme un produit financier liquide.
+  </p>
+  <p>
+    Mais qu'est-ce exactement qu'un bien immobilier ? Dans sa définition la plus complète, un bien immobilier est la combinaison de cinq éléments distincts : un terrain, un bâtiment, un droit, un usage et une valeur. Comprendre chacun de ces éléments, c'est comprendre l'architecture profonde du secteur.
+  </p>
+
+  <div class="page-footer">
+    <span>Real Estate Fundamentals · Nvar Maley · 2026</span>
+    <span>Page 4</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 5 — SECTION 1.1 DÉVELOPPÉE
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.1</span>
+  </div>
+
+  <!-- 1.1.1 Le terrain -->
+  <div class="sub-section">
+    <span class="sub-num">1.1.1</span>
+    <div class="sub-title">Le terrain — la première couche de tout</div>
+    <p>
+      Tout commence par le sol. Avant le bâtiment, avant le bail, avant la valeur — il y a une parcelle de terre. Le terrain est la matière première irremplaçable et non reproductible de l'immobilier.<sup class="ref"><a href="#fn4-1" id="ref4-1">1</a></sup> On ne peut pas en fabriquer davantage, du moins à l'échelle d'une ville ou d'un pays. Cette rareté fondamentale est à l'origine de dynamiques de prix que l'on observe partout dans le monde : dans les grandes métropoles, c'est souvent le terrain qui représente la majorité de la valeur d'un bien, et non la construction elle-même.
+    </p>
+    <div class="card card-def">
+      <div class="card-label">Définition</div>
+      Le terrain est la portion délimitée de surface terrestre, identifiée par une parcelle cadastrale, sur laquelle un droit de propriété peut être exercé. Il constitue le support physique et juridique de tout actif immobilier.
+    </div>
+    <p>
+      En Suisse, la rareté du foncier constructible est particulièrement prononcée. La Loi fédérale sur l'aménagement du territoire (LAT) encadre strictement les zones à bâtir, créant une pression constante sur les prix dans les agglomérations.<sup class="ref"><a href="#fn4-2" id="ref4-2">2</a></sup> C'est pourquoi un terrain bien situé à Lausanne ou Genève peut valoir plusieurs fois le coût de la construction qui s'y posera.
+    </p>
+  </div>
+
+  <!-- 1.1.2 Le bâtiment -->
+  <div class="sub-section">
+    <span class="sub-num">1.1.2</span>
+    <div class="sub-title">La construction — bien plus que quatre murs</div>
+    <p>
+      Sur ce terrain, l'homme construit. Et ce qu'il construit dépasse largement la notion de « bâtiment ». L'immobilier au sens large englobe toute construction ou aménagement ancré dans le sol : un immeuble résidentiel bien sûr, mais aussi un monument historique, une cathédrale, un pont, un tunnel, une voie ferrée, un port, un barrage, une ligne électrique souterraine, un data center, une mine ou une carrière. Ce qui les réunit ? Ils sont tous <em>fixés au sol</em>, ne peuvent pas être déplacés, et font l'objet de droits réels reconnus par la loi.
+    </p>
+    <div class="card card-def">
+      <div class="card-label">Définition élargie</div>
+      L'immobilier ne se limite pas aux bâtiments habitables ou commerciaux. Il comprend toute construction, infrastructure ou aménagement physiquement lié au sol : logements, bureaux, usines, entrepôts, mais aussi routes, voies ferrées, réseaux souterrains, data centers, sites miniers, monuments et ouvrages d'art. La notion clé est l'<strong>immobilité géographique</strong>, pas la forme architecturale.
+    </div>
+    <p>
+      En pratique, le marché immobilier traditionnel se concentre sur les actifs bâtis à usage économique direct (résidentiel, commercial, logistique, hôtelier). Mais les investisseurs institutionnels et les fonds d'infrastructure opèrent sur un spectre bien plus large — y compris les data centers, les tours de télécommunication, les gazoducs ou les concessions minières — tous soumis aux mêmes logiques fondamentales : localisation, durée, revenu et droits.
+    </p>
+    <div class="card card-key">
+      <div class="card-label">Point clé — dépréciation et exception patrimoniale</div>
+      La règle générale est que toute construction vieillit et perd de la valeur si elle n'est pas entretenue : c'est la <strong>dépréciation physique et fonctionnelle</strong>. Un appartement non rénové depuis 40 ans vaudra moins que son équivalent rénové. Cependant, il existe une exception remarquable : les <strong>monuments historiques et bâtiments classés</strong> peuvent maintenir — voire accroître — leur valeur avec le temps, grâce à leur rareté absolue, leur prestige, et souvent les avantages fiscaux attachés à leur restauration. Le Vieux-Berne ou un hôtel particulier classé à Paris ne se déprécient pas comme un immeuble standard. La valeur du terrain sous-jacent, elle, peut augmenter indépendamment de l'état du bâtiment.
+    </div>
+  </div>
+
+  <!-- 1.1.3 Droit de propriété -->
+  <div class="sub-section">
+    <span class="sub-num">1.1.3</span>
+    <div class="sub-title">Le droit de propriété — la couche invisible mais décisive</div>
+    <p>
+      Un terrain et un bâtiment ne suffisent pas. Ce qui transforme un morceau de sol en actif immobilier, c'est le droit. Le droit de propriété est le droit réel le plus absolu reconnu par les systèmes juridiques modernes : il confère à son titulaire le droit d'utiliser un bien, d'en percevoir les fruits, et d'en disposer librement — dans les limites fixées par la loi.<sup class="ref"><a href="#fn4-3" id="ref4-3">3</a></sup>
+    </p>
+    <p>
+      En Suisse, la propriété immobilière est régie par le Code civil suisse (CC, art. 641 et suivants) et se constitue par l'inscription au registre foncier — un registre public tenu par les cantons, qui fait foi de manière absolue. Sans inscription, pas de propriété.
+    </p>
+    <div class="card card-example">
+      <div class="card-label">Exemple suisse</div>
+      Lorsqu'un investisseur acquiert un immeuble locatif à Lausanne, le transfert de propriété n'est effectif qu'à la signature de l'acte authentique devant notaire et à l'inscription subséquente au registre foncier du canton de Vaud. La remise des clés n'a aucune valeur juridique à elle seule.
+    </div>
+  </div>
+
+  <!-- 1.1.4 Usage -->
+  <div class="sub-section">
+    <span class="sub-num">1.1.4</span>
+    <div class="sub-title">L'usage — à quoi sert le bien ?</div>
+    <p>
+      Un bien immobilier n'existe pas dans l'abstrait : il est toujours utilisé pour quelque chose. Habiter, travailler, stocker, produire, se soigner, se former — l'usage détermine fondamentalement qui sera le locataire ou l'occupant, quel loyer pourra être demandé, quelles normes s'appliquent, et comment le bien sera géré. C'est la raison pour laquelle on ne parle jamais de « l'immobilier » en général, mais toujours d'une <em>typologie</em> d'actif précise — résidentiel, bureau, commerce, logistique, hôtel, santé… (voir Chapitre 2).
+    </p>
+  </div>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn4-1"><sup>1</sup> Ricardo, D. (1817). <em>On the Principles of Political Economy and Taxation</em>. La rente foncière comme revenu lié à la rareté de la terre.</p>
+      <p id="fn4-2"><sup>2</sup> Loi fédérale sur l'aménagement du territoire (LAT), RS 700, Confédération suisse.</p>
+      <p id="fn4-3"><sup>3</sup> Code civil suisse (CC), art. 641 al. 1 : « Le propriétaire d'une chose a le droit d'en disposer librement, dans les limites de la loi. »</p>
+    </div>
+    <span>Page 5</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 6 — SUITE 1.1 (Valeurs, actif réel, typologies)
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.1 — suite</span>
+  </div>
+
+  <!-- 1.1.5 Revenu -->
+  <div class="sub-section">
+    <span class="sub-num">1.1.5</span>
+    <div class="sub-title">Le revenu — l'immobilier comme machine à cash-flow</div>
+    <p>
+      Lorsqu'un bien est loué, il génère un loyer. Ce loyer est le revenu brut de l'actif immobilier. Déduire les charges (entretien, gestion, impôts, vacance) donne le revenu net. C'est ce revenu net qui sert de base aux méthodes de valorisation par capitalisation et par DCF — deux outils fondamentaux que nous développerons en Chapitre 23.
+    </p>
+    <p>
+      Le revenu locatif est la principale promesse de l'investissement immobilier : il est régulier, relativement prévisible, et partiellement protégé contre l'inflation lorsque les baux contiennent des clauses d'indexation.
+    </p>
+  </div>
+
+  <!-- 1.1.6 / 1.1.7 / 1.1.8 Les trois valeurs -->
+  <div class="sub-section">
+    <span class="sub-num">1.1.6 — 1.1.8</span>
+    <div class="sub-title">Les trois dimensions de la valeur</div>
+    <p>Comprendre l'immobilier, c'est comprendre que la « valeur » n'est pas un concept unique. Trois notions coexistent et se distinguent clairement :</p>
+    <div class="grid-3">
+      <div class="mini-card mc-blue">
+        <strong>Valeur patrimoniale</strong>
+        Ce que vaut le bien en tant qu'actif détenu — sa valeur au bilan, sa richesse capitalisée. C'est la valeur vénale ou de marché.
+      </div>
+      <div class="mini-card mc-gold">
+        <strong>Valeur d'usage</strong>
+        Ce que vaut le bien pour celui qui l'utilise — loyer économisé, confort, accessibilité, fonctionnalité. Subjective et non monétisée directement.
+      </div>
+      <div class="mini-card mc-green">
+        <strong>Valeur d'échange</strong>
+        Le prix auquel le bien peut être cédé sur le marché à un instant T. Elle est déterminée par l'offre, la demande, les taux d'intérêt et les anticipations.
+      </div>
+    </div>
+    <div class="card card-warning">
+      <div class="card-label">Erreur classique</div>
+      Confondre valeur patrimoniale et valeur d'échange est une erreur fréquente. Un bien peut valoir 2 millions au bilan (valeur comptable historique) et ne trouver preneur qu'à 1,6 million sur le marché — ou inversement. L'expert en évaluation est précisément chargé d'établir cette valeur de marché indépendamment du prix d'acquisition.
+    </div>
+  </div>
+
+  <!-- 1.1.9 Actif réel vs financier -->
+  <div class="sub-section">
+    <span class="sub-num">1.1.9</span>
+    <div class="sub-title">Actif réel vs actif financier — une distinction fondamentale</div>
+    <p>
+      L'immobilier appartient à la catégorie des <strong>actifs réels</strong> — des actifs tangibles, qui ont une existence physique indépendante de tout contrat ou instrument financier. À l'opposé, une action ou une obligation est un actif financier : sa valeur dépend entièrement de droits contractuels sur des flux futurs.
+    </p>
+    <div class="grid-2">
+      <div class="mini-card mc-blue">
+        <strong>Actifs réels (dont l'immobilier)</strong>
+        Existence physique · Valeur intrinsèque · Protection partielle contre l'inflation · Illiquidité · Fort besoin de gestion active
+      </div>
+      <div class="mini-card mc-gray">
+        <strong>Actifs financiers</strong>
+        Droit contractuel · Liquidité élevée · Transparence des prix · Fractionnabilité · Volatilité plus forte
+      </div>
+    </div>
+    <p>
+      Cette distinction a des conséquences importantes pour la gestion de portefeuille. L'immobilier offre une décorrélation partielle avec les marchés actions et obligataires, ce qui en fait un outil de diversification prisé des investisseurs institutionnels — caisses de pension suisses, assurances, fonds souverains.<sup class="ref"><a href="#fn5-1" id="ref5-1">4</a></sup>
+    </p>
+  </div>
+
+  <!-- 1.1.10 Privé vs institutionnel -->
+  <div class="sub-section">
+    <span class="sub-num">1.1.10</span>
+    <div class="sub-title">Immobilier privé vs immobilier institutionnel</div>
+    <p>
+      Le marché immobilier est habité par deux mondes qui coexistent mais ne fonctionnent pas de la même manière. L'<strong>immobilier privé</strong> regroupe les propriétaires individuels — ménages, petits investisseurs — qui agissent souvent de façon émotionnelle, avec des horizons de détention longs et une gestion directe. L'<strong>immobilier institutionnel</strong> regroupe les grandes entités — fonds immobiliers, caisses de pension, compagnies d'assurance, family offices — qui gèrent des portefeuilles de plusieurs centaines de millions de francs, avec des processus rigoureux d'analyse, de valorisation et de reporting.
+    </p>
+  </div>
+
+  <div class="bridge">
+    La suite de la section (1.1.11 à 1.1.13) introduit les grandes familles d'usage et les oppositions conceptuelles qui structurent la pensée immobilière professionnelle.
+  </div>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn5-1"><sup>4</sup> Brueggeman, W. & Fisher, J. (2015). <em>Real Estate Finance and Investments</em>, 15e éd. McGraw-Hill. Chap. 21 : Portfolio Diversification with Real Estate.</p>
+    </div>
+    <span>Page 6</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 7 — FIN 1.1 + TRANSITION VERS 1.2
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.1 — fin &amp; transition</span>
+  </div>
+
+  <!-- 1.1.11 Typologies -->
+  <div class="sub-section">
+    <span class="sub-num">1.1.11</span>
+    <div class="sub-title">Les grandes familles d'usage</div>
+    <p>
+      L'immobilier n'est pas un marché unique. C'est une famille d'actifs radicalement différents, qui partagent la même nature physique mais dont les logiques économiques sont totalement distinctes. Un immeuble de bureaux à Genève et un entrepôt logistique à Zurich ne se valorisent pas de la même façon, n'ont pas les mêmes locataires, ni les mêmes cycles.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Famille</th><th>Exemples</th><th>Locataires types</th><th>Durée de bail moyenne</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Résidentiel</td><td>Appartements, villas, PPE, coopératives</td><td>Ménages, étudiants, seniors</td><td>1–3 ans (reconductible)</td></tr>
+        <tr><td>Bureaux</td><td>Prime, flex, coworking, siège social</td><td>Entreprises, organisations int'l</td><td>5–10 ans</td></tr>
+        <tr><td>Commerce (Retail)</td><td>High street, centres commerciaux, food</td><td>Enseignes, restaurateurs</td><td>3–9 ans</td></tr>
+        <tr><td>Industriel/Logistique</td><td>Entrepôts, usines, dark stores</td><td>3PL, e-commerce, industrie</td><td>5–15 ans</td></tr>
+        <tr><td>Hôtellerie</td><td>Hôtels, appart-hôtels, hostels</td><td>Opérateurs hôteliers</td><td>15–25 ans (bail variable)</td></tr>
+        <tr><td>Santé</td><td>EMS, cliniques, laboratoires, life sciences</td><td>Opérateurs de santé, pharma</td><td>10–25 ans</td></tr>
+        <tr><td>Alternatif</td><td>Data centers, self-storage, parkings</td><td>Tech, particuliers, entreprises</td><td>Variable</td></tr>
+      </tbody>
+    </table>
+    <p>Chaque famille est analysée en profondeur au Chapitre 2. Ce tableau n'est qu'une introduction pour montrer l'étendue du champ.</p>
+  </div>
+
+  <!-- 1.1.12 Public vs privé -->
+  <div class="sub-section">
+    <span class="sub-num">1.1.12 — 1.1.13</span>
+    <div class="sub-title">Public vs privé · Productif vs consommation</div>
+    <p>
+      Deux dernières oppositions conceptuelles permettent de compléter la définition. <strong>L'immobilier public</strong> — administrations, hôpitaux publics, écoles, équipements collectifs — répond à des objectifs sociaux et politiques, et non à une logique de rendement. <strong>L'immobilier privé</strong> est animé par des objectifs de rentabilité et de valorisation du capital.
+    </p>
+    <p>
+      Enfin, l'immobilier <strong>productif</strong> est celui qui génère un revenu direct : immeuble locatif, entrepôt, bureau loué. L'immobilier de <strong>consommation</strong> est occupé par son propriétaire — logement en propriété, siège d'entreprise occupé par l'entreprise elle-même — et ne génère pas de flux locatifs directs, mais procure une utilité économique réelle (loyer économisé).
+    </p>
+
+    <div class="card card-key">
+      <div class="card-label">À retenir</div>
+      En finance immobilière professionnelle, on raisonne presque toujours sur l'immobilier productif loué — car c'est celui qui se prête à l'analyse financière (DCF, taux de capitalisation, IRR). L'immobilier de consommation nécessite une approche différente fondée sur la valeur d'usage et le coût de remplacement.
+    </div>
+  </div>
+
+  <!-- Transition vers 1.2 -->
+  <div class="section-header">
+    <div class="section-num">→ Ce qui suit</div>
+    <div class="section-title" style="font-size:13pt; border-color:#94a3b8; color: var(--muted);">Section 1.2 — Pourquoi l'immobilier est un actif particulier</div>
+  </div>
+  <p>
+    Nous venons de définir ce qu'est l'immobilier dans ses composantes. Maintenant, il faut comprendre ce qui le rend fondamentalement différent de tous les autres actifs — illiquidité, hétérogénéité, opacité du marché, effet de levier, dimension sociale et réglementaire. C'est ce que développe la section 1.2.
+  </p>
+
+  <div class="page-footer">
+    <div class="footnotes"></div>
+    <span>Page 7</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 8 — SECTION 1.2 OPENER + 1.2.1–1.2.4
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.2</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">1.2</div>
+    <div class="section-title">Pourquoi l'immobilier est un actif particulier</div>
+  </div>
+
+  <p>
+    Maintenant que nous savons <em>ce qu'est</em> l'immobilier, posons-nous une question différente : pourquoi se comporte-t-il si différemment de tous les autres actifs ? Pourquoi un gestionnaire de portefeuille actions ne peut-il pas simplement appliquer ses méthodes habituelles à l'immobilier ? Pourquoi les crises immobilières sont-elles si profondes et si longues ? La réponse tient à un ensemble de caractéristiques structurelles qui font de l'immobilier un objet d'investissement radicalement singulier. En comprendre les quatorze dimensions, c'est déjà avoir une longueur d'avance sur la majorité des acteurs du marché.
+  </p>
+
+  <!-- 1.2.1 Localisation unique -->
+  <div class="sub-section">
+    <span class="sub-num">1.2.1</span>
+    <div class="sub-title">Localisation unique — « Location, location, location »</div>
+    <p>
+      C'est l'adage le plus célèbre de l'immobilier mondial, et il reste vrai un siècle après sa popularisation. Une action Apple peut être détenue depuis Genève, Tokyo ou São Paulo — la valeur est identique partout. Un appartement à Zurich-Seefeld est toujours à Zurich-Seefeld. Deux immeubles identiques en apparence, séparés de 200 mètres, peuvent valoir 30 % de différence si l'un donne sur un parc et l'autre sur une voie de tram.<sup class="ref"><a href="#fn8-1" id="ref8-1">5</a></sup>
+    </p>
+    <div class="card card-key">
+      <div class="card-label">Conséquence directe</div>
+      Il n'existe pas de « prix de l'immobilier » universel. Chaque actif est unique, chaque marché est local. C'est pourquoi la connaissance fine du terrain — au sens géographique — reste la compétence irremplaçable du professionnel immobilier face à n'importe quel modèle algorithmique.
+    </div>
+  </div>
+
+  <!-- 1.2.2 Illiquidité -->
+  <div class="sub-section">
+    <span class="sub-num">1.2.2</span>
+    <div class="sub-title">Illiquidité — l'actif qu'on ne peut pas vendre en un clic</div>
+    <p>
+      Vendre 10 000 actions Nestlé prend quelques secondes. Vendre un immeuble locatif à Lausanne prend en moyenne 3 à 6 mois : diagnostics, offres, négociation, acte notarié, inscription au registre foncier. Cette illiquidité n'est pas un défaut — c'est une caractéristique structurelle qui explique pourquoi l'immobilier offre une prime de rendement par rapport aux marchés liquides, et pourquoi les investisseurs doivent absolument aligner leur horizon de sortie avec leur horizon de vie ou de stratégie.
+    </p>
+    <div class="card card-warning">
+      <div class="card-label">Erreur classique</div>
+      Investir en immobilier des liquidités dont on pourrait avoir besoin à court terme. L'illiquidité peut transformer une bonne décision d'investissement en catastrophe financière si l'on est contraint à une vente précipitée — souvent à prix bradé.
+    </div>
+  </div>
+
+  <!-- 1.2.3 Fort besoin de capital -->
+  <div class="sub-section">
+    <span class="sub-num">1.2.3</span>
+    <div class="sub-title">Fort besoin de capital — une barrière à l'entrée réelle</div>
+    <p>
+      Un appartement de 80 m² à Genève coûte facilement 1,5 à 2 millions de francs. Même avec un financement hypothécaire couvrant 80 % du prix, l'acheteur doit mobiliser 300 000 à 400 000 CHF de fonds propres. Ce besoin en capital est un filtre naturel qui concentre l'accès à la propriété directe sur les patrimoines importants — et explique pourquoi les véhicules d'investissement indirect (fonds, SCPI, REIT) ont été créés : pour démocratiser l'accès à cette classe d'actifs.
+    </p>
+  </div>
+
+  <!-- 1.2.4 Recours fréquent à la dette -->
+  <div class="sub-section">
+    <span class="sub-num">1.2.4</span>
+    <div class="sub-title">Recours fréquent à la dette — levier et double tranchant</div>
+    <p>
+      L'immobilier est la classe d'actifs la plus naturellement financée par la dette. En Suisse, les banques financent couramment jusqu'à 80 % du prix d'acquisition d'un bien résidentiel (LTV de 80 %) et 65–70 % pour un immeuble de rendement.<sup class="ref"><a href="#fn8-2" id="ref8-2">6</a></sup> Ce levier amplifie les rendements en phase haussière — mais également les pertes en phase baissière. La crise des subprimes de 2008 l'a démontré de façon dramatique : l'immobilier surlevé est une arme à double tranchant.
+    </p>
+    <div class="card card-def">
+      <div class="card-label">Effet de levier — rappel</div>
+      Si vous achetez un immeuble à 1 M CHF avec 200 000 CHF de fonds propres et qu'il prend 10 % de valeur, votre gain est de 100 000 CHF — soit <strong>+50 % sur vos fonds propres</strong>. Si l'immeuble perd 10 %, votre perte représente <strong>−50 % de vos fonds propres</strong>. Le levier ne change pas la réalité du marché — il en amplifie les effets.
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn8-1"><sup>5</sup> Rosen, S. (1974). Hedonic Prices and Implicit Markets. <em>Journal of Political Economy</em>, 82(1), 34–55. Fondement théorique de la valeur de localisation dans l'immobilier résidentiel.</p>
+      <p id="fn8-2"><sup>6</sup> Directive des banques sur les hypothèques (FINMA / ASB), révisée 2019. Ratio prêt-valeur maximal selon la destination du bien.</p>
+    </div>
+    <span>Page 8</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 9 — SECTION 1.2 (SUITE) 1.2.5–1.2.8
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.2 — suite</span>
+  </div>
+
+  <!-- 1.2.5 Horizon long -->
+  <div class="sub-section">
+    <span class="sub-num">1.2.5</span>
+    <div class="sub-title">Horizon de détention long — la patience comme stratégie</div>
+    <p>
+      L'immobilier récompense la durée. Les coûts de transaction (frais de notaire, droits de mutation, commissions d'agent) représentent en moyenne 3 à 7 % du prix en Suisse. Pour que ces coûts soient amortis et que l'investissement soit rentable, il faut généralement détenir le bien au moins 7 à 10 ans. Les fonds immobiliers institutionnels raisonnent sur des horizons de 10 à 15 ans minimum. Cette logique temporelle est fondamentalement incompatible avec une approche spéculative à court terme — sauf dans des contextes de marchés très haussiers, ce qui est l'exception et non la règle.
+    </p>
+    <div class="card card-example">
+      <div class="card-label">Illustration</div>
+      Un investisseur qui achète et revend un appartement à Zurich en 18 mois avec une plus-value de 5 % aura souvent réalisé un rendement <em>négatif</em> une fois les frais de transaction, les intérêts du crédit-relais et l'impôt sur les gains immobiliers (très élevé en cas de détention courte en Suisse) déduits.
+    </div>
+  </div>
+
+  <!-- 1.2.6 Forte régulation -->
+  <div class="sub-section">
+    <span class="sub-num">1.2.6</span>
+    <div class="sub-title">Forte régulation publique — l'État est toujours dans la pièce</div>
+    <p>
+      Il n'existe pas d'actif plus réglementé que l'immobilier. Zonage, permis de construire, normes énergétiques, règles d'accessibilité, contrôle des loyers, restrictions aux achats étrangers (Lex Koller en Suisse), fiscalité spécifique — chaque maillon de la chaîne immobilière est encadré. Cette régulation n'est pas un hasard : le logement est un besoin fondamental, et les gouvernements considèrent qu'ils ont un rôle à jouer dans son accessibilité et sa qualité. Pour l'investisseur, cela signifie que les règles du jeu peuvent changer — parfois radicalement — en quelques années.
+    </p>
+    <div class="card card-key">
+      <div class="card-label">Risque réglementaire</div>
+      En 2020, Berlin a instauré un gel des loyers (Mietendeckel), mettant des milliers d'investisseurs en difficulté — avant que la loi soit annulée par la Cour constitutionnelle un an plus tard. En Suisse, le taux hypothécaire de référence conditionne légalement les hausses de loyer. Ignorer le cadre réglementaire, c'est investir à l'aveugle.
+    </div>
+  </div>
+
+  <!-- 1.2.7 Dimension sociale -->
+  <div class="sub-section">
+    <span class="sub-num">1.2.7</span>
+    <div class="sub-title">Forte dimension sociale — plus qu'un placement</div>
+    <p>
+      L'immobilier n'est pas qu'une ligne dans un bilan. Il loge des familles, abrite des entreprises, structure des quartiers, façonne des villes. Cette dimension sociale crée des obligations morales et pratiques pour tout propriétaire ou investisseur : un locataire expulsé, c'est une famille à la rue ; un quartier dégradé affecte des milliers de riverains. Les investisseurs institutionnels — en particulier les fonds de pension et les caisses de prévoyance — en sont de plus en plus conscients, sous la pression des critères ESG et des attentes sociétales croissantes.<sup class="ref"><a href="#fn9-1" id="ref9-1">7</a></sup>
+    </p>
+  </div>
+
+  <!-- 1.2.8 Dimension émotionnelle -->
+  <div class="sub-section">
+    <span class="sub-num">1.2.8</span>
+    <div class="sub-title">Forte dimension émotionnelle — quand le cœur influence le prix</div>
+    <p>
+      Nul n'achète un appartement comme il achète une obligation d'État. L'attachement au lieu de vie, le désir de « chez-soi », la peur de rater une opportunité, la fierté de la propriété — ces émotions sont des moteurs puissants qui peuvent faire surpayer un acheteur de 10 à 20 % par rapport à la valeur fondamentale. Pour le vendeur, elles peuvent créer un prix plancher psychologique qui ralentit la transaction. Pour l'analyste, elles constituent un biais systématique qu'il faut identifier et corriger dans toute évaluation professionnelle.
+    </p>
+    <div class="card card-def">
+      <div class="card-label">Concept clé</div>
+      En finance comportementale, l'immobilier concentre trois biais majeurs : <strong>l'aversion à la perte</strong> (refus de vendre sous le prix d'achat), <strong>l'ancrage</strong> (surestimation de la valeur passée), et <strong>le biais de confirmation</strong> (ignorer les signaux négatifs sur un bien qu'on veut acheter). Ces biais sont développés en Chapitre 44.
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn9-1"><sup>7</sup> UNEP Finance Initiative (2021). <em>Responsible Property Investment</em>. Cadre ESG pour l'investissement immobilier institutionnel.</p>
+    </div>
+    <span>Page 9</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 10 — SECTION 1.2 FIN (1.2.9–1.2.14) + TRANSITION 1.3
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.2 — fin</span>
+  </div>
+
+  <p>
+    Les six dernières caractéristiques de l'immobilier comme actif particulier portent toutes sur la même idée : la <strong>dépendance</strong>. L'immobilier ne vit pas en vase clos — il est profondément connecté à des forces extérieures que l'investisseur ne contrôle pas. Les ignorer, c'est subir. Les anticiper, c'est performer.
+  </p>
+
+  <div class="grid-2">
+    <!-- 1.2.9 -->
+    <div class="mini-card" style="border-top: 3px solid #2563eb;">
+      <div class="mini-label">1.2.9 — Taux d'intérêt</div>
+      <p style="font-size:9.5pt; margin:0;">La valeur immobilière est inversement corrélée aux taux d'intérêt : quand les taux montent, le coût du crédit augmente, la demande se contracte et les prix baissent. Les hausses de taux de 2022–2023 ont provoqué des corrections de 10–20 % dans plusieurs marchés européens. Le taux hypothécaire de référence suisse (<em>Referenzzinssatz</em>) conditionne également légalement les hausses de loyer.<sup class="ref"><a href="#fn10-1" id="ref10-1">8</a></sup></p>
+    </div>
+    <!-- 1.2.10 -->
+    <div class="mini-card" style="border-top: 3px solid #16a34a;">
+      <div class="mini-label">1.2.10 — Démographie</div>
+      <p style="font-size:9.5pt; margin:0;">La croissance de la population, le vieillissement, l'urbanisation et les migrations façonnent profondément la demande immobilière. La Suisse, avec une croissance démographique soutenue (+0,8 %/an<sup class="ref"><a href="#fn10-2" id="ref10-2">9</a></sup>) et une immigration nette élevée, maintient une pression structurelle sur le résidentiel urbain. Inversement, les régions en déclin démographique (Rust Belt américain, certaines zones rurales suisses) font face à une vacance croissante et une dépréciation structurelle.</p>
+    </div>
+    <!-- 1.2.11 -->
+    <div class="mini-card" style="border-top: 3px solid #d97706;">
+      <div class="mini-label">1.2.11 — Cycles économiques</div>
+      <p style="font-size:9.5pt; margin:0;">L'immobilier est procyclique : en période de croissance, l'emploi augmente, les entreprises s'agrandissent, les ménages empruntent — la demande de bureaux, de commerce et de résidentiel s'envole. En récession, c'est l'inverse. Les cycles immobiliers durent en moyenne 10 à 18 ans (cycle de Kuznets), avec des phases de construction qui retardent l'ajustement — créant des suroffres massives lors des retournements.</p>
+    </div>
+    <!-- 1.2.12 -->
+    <div class="mini-card" style="border-top: 3px solid #dc2626;">
+      <div class="mini-label">1.2.12 — Décisions politiques</div>
+      <p style="font-size:9.5pt; margin:0;">Une décision de rezonage peut multiplier la valeur d'un terrain par dix en une nuit. Un plan directeur cantonal peut bloquer tout développement pendant une décennie. En Suisse, l'initiative populaire « de l'aménagement du territoire » (2013) a gelé des centaines de zones à bâtir en une votation. L'immobilier est un actif souverain — sa valeur dépend en partie de décisions collectives sur lesquelles l'investisseur individuel n'a aucune prise.</p>
+    </div>
+    <!-- 1.2.13 -->
+    <div class="mini-card" style="border-top: 3px solid #7c3aed;">
+      <div class="mini-label">1.2.13 — Qualité de gestion</div>
+      <p style="font-size:9.5pt; margin:0;">Deux immeubles identiques dans la même rue peuvent afficher des écarts de rendement net de 1 à 2 points selon la qualité de leur gestion : taux de vacance maîtrisé, charges optimisées, relation locataire soignée, anticipation des travaux. En immobilier, contrairement aux marchés financiers, l'alpha ne se joue pas uniquement sur la sélection — il se construit dans l'exploitation quotidienne de l'actif.</p>
+    </div>
+    <!-- 1.2.14 -->
+    <div class="mini-card" style="border-top: 3px solid #0891b2;">
+      <div class="mini-label">1.2.14 — Qualité technique</div>
+      <p style="font-size:9.5pt; margin:0;">Un bâtiment avec une enveloppe thermique performante, des installations techniques fiables et une structure saine coûte moins cher à exploiter, se loue plus facilement et se valorise mieux. À l'inverse, un actif techniquement déficient accumule des travaux imprévus, des locataires mécontents et des coûts cachés. La due diligence technique (Chapitre 39) est précisément l'outil qui permet d'évaluer ce risque avant l'achat.</p>
+    </div>
+  </div>
+
+  <div class="card card-key" style="margin-top:14px;">
+    <div class="card-label">Synthèse — pourquoi l'immobilier est unique</div>
+    L'immobilier cumule des caractéristiques qu'aucun autre actif ne réunit à ce point : ancré géographiquement, illiquide, capitalistique, leviéré, régulé, social, émotionnel, et soumis à six grandes forces externes. C'est précisément cette complexité qui crée des <strong>inefficiences de marché</strong> — et donc des opportunités pour les investisseurs bien formés et patients.
+  </div>
+
+  <!-- Transition vers 1.3 -->
+  <div class="section-header" style="margin-top:18px;">
+    <div class="section-num">→ Section 1.3</div>
+    <div class="section-title" style="font-size:13pt; border-color:#94a3b8; color: var(--muted);">Les fonctions fondamentales de l'immobilier</div>
+  </div>
+  <p>
+    Maintenant que nous avons cerné ce que l'immobilier <em>est</em> et pourquoi il se comporte différemment des autres actifs, il faut comprendre à quoi il <em>sert</em> concrètement dans une société. Se loger, travailler, produire, stocker, consommer, soigner, apprendre — chaque fonction génère un type d'actif distinct, avec sa propre économie. C'est l'objet de la section 1.3.
+  </p>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn10-1"><sup>8</sup> Office fédéral du logement (OFL), <em>Le taux hypothécaire de référence</em>. Mise à jour trimestrielle. Sert de base légale aux hausses et baisses de loyer selon les art. 269d et 270a CO.</p>
+      <p id="fn10-2"><sup>9</sup> Office fédéral de la statistique (OFS), <em>Évolution de la population résidante permanente</em>, 2023. Taux de croissance annuel moyen sur la période 2015–2023. stat.admin.ch</p>
+    </div>
+    <span>Page 10</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 11 — SECTION 1.3 (1.3.1–1.3.5)
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.3</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">1.3</div>
+    <div class="section-title">Les fonctions fondamentales de l'immobilier</div>
+  </div>
+
+  <p>
+    L'immobilier ne se définit pas seulement par ce qu'il <em>est</em> — terrain, bâtiment, droit — mais par ce à quoi il <em>sert</em>. Et ce qu'il sert est remarquablement vaste : l'ensemble des fonctions vitales et sociales d'une civilisation. Se loger, travailler, produire, soigner, apprendre, vieillir, investir, transmettre — chaque besoin humain fondamental génère un type d'espace dédié, avec sa propre logique économique, ses propres acteurs, ses propres cycles. Comprendre ces fonctions, c'est comprendre pourquoi l'immobilier est non seulement un actif financier, mais l'infrastructure physique de la vie en société.
+  </p>
+
+  <!-- 1.3.1 Se loger -->
+  <div class="sub-section">
+    <span class="sub-num">1.3.1</span>
+    <div class="sub-title">Se loger — la fonction première et la plus universelle</div>
+    <p>
+      Le logement est le besoin immobilier le plus fondamental de l'être humain. Avant tout calcul de rendement ou toute analyse de marché, l'immobilier résidentiel répond à une nécessité : avoir un toit. Cette dimension anthropologique explique pourquoi le logement est l'actif immobilier le plus réglementé, le plus politisé et le plus émotionnellement chargé. En Suisse, 62 % de la population est locataire — le taux de propriétaires le plus bas d'Europe occidentale — ce qui confère au marché locatif résidentiel une importance systémique absolue.<sup class="ref"><a href="#fn11-1" id="ref11-1">10</a></sup>
+    </p>
+    <div class="card card-def">
+      <div class="card-label">Actifs concernés</div>
+      Appartements, villas, PPE, logements sociaux, coopératives, résidences étudiantes, coliving, micro-logements, résidences secondaires, logements de luxe. La diversité des formes résidentielles reflète la diversité des besoins et des trajectoires de vie.
+    </div>
+  </div>
+
+  <!-- 1.3.2 Travailler -->
+  <div class="sub-section">
+    <span class="sub-num">1.3.2</span>
+    <div class="sub-title">Travailler — l'immobilier comme infrastructure économique</div>
+    <p>
+      Derrière chaque entreprise, il y a un espace : un bureau, une boutique, une usine, un coworking. L'immobilier de bureau est la traduction physique de l'activité tertiaire — et l'un des baromètres les plus sensibles de la conjoncture économique. Quand l'emploi croît, la demande de bureaux augmente ; quand une récession frappe, les taux de vacance s'envolent. La crise du Covid-19 a brutalement acceleré la remise en question du bureau traditionnel : le télétravail structurel a réduit les besoins en m² par employé et transformé les critères de localisation — qualité, flexibilité et accessibilité priment désormais sur la superficie brute.<sup class="ref"><a href="#fn11-2" id="ref11-2">11</a></sup>
+    </p>
+  </div>
+
+  <!-- 1.3.3 Produire -->
+  <div class="sub-section">
+    <span class="sub-num">1.3.3</span>
+    <div class="sub-title">Produire — l'immobilier industriel, parent pauvre devenu star</div>
+    <p>
+      Usines, ateliers, sites de production, parcs technologiques — l'immobilier de production est historiquement le moins glamour du secteur. Pourtant, la réindustrialisation européenne, les enjeux de souveraineté industrielle post-Covid et la croissance des énergies renouvelables ont redonné aux sites industriels une attractivité nouvelle. En Suisse, les zones industrielles périurbaines bien connectées font l'objet d'une demande soutenue des entreprises manufacturières et des acteurs de la logistique urbaine.
+    </p>
+  </div>
+
+  <!-- 1.3.4 Stocker -->
+  <div class="sub-section">
+    <span class="sub-num">1.3.4</span>
+    <div class="sub-title">Stocker — la logistique comme actif du siècle</div>
+    <p>
+      L'entrepôt était autrefois l'actif que personne ne voulait dans son portefeuille. Aujourd'hui, c'est l'un des plus recherchés. La croissance explosive du e-commerce — portée par Amazon, Zalando et leurs équivalents — a créé une demande massive de surfaces logistiques proches des consommateurs : entrepôts XXL en périphérie des villes, dark stores de proximité, hubs de livraison urbaine. En Europe, les rendements de l'immobilier logistique ont compressé à des niveaux jamais vus, reflétant la confiance des investisseurs dans la durabilité de cette tendance structurelle.
+    </p>
+  </div>
+
+  <!-- 1.3.5 Consommer -->
+  <div class="sub-section">
+    <span class="sub-num">1.3.5</span>
+    <div class="sub-title">Consommer — le commerce physique en pleine mutation</div>
+    <p>
+      Boutiques, centres commerciaux, galeries, restaurants, supermarchés — l'immobilier de commerce a subi de plein fouet la montée du e-commerce et les changements de comportements post-pandémie. Les grandes surfaces périurbaines peinent ; les rues commerçantes premium des centres-villes résistent. La tendance de fond : moins de m² de vente pure, plus d'expérience, de restauration, de loisirs. Le retail de demain est hybride — mi-boutique, mi-expérience.
+    </p>
+  </div>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn11-1"><sup>10</sup> Office fédéral de la statistique (OFS), <em>Recensement fédéral des bâtiments et des logements</em>, 2021. Taux de propriétaires en Suisse : 36,3 %, contre une moyenne UE d'environ 70 %.</p>
+      <p id="fn11-2"><sup>11</sup> CBRE Research (2023). <em>European Office Occupier Sentiment Survey</em>. Impact du travail hybride sur la demande de bureaux en Europe.</p>
+    </div>
+    <span>Page 11</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 12 — SECTION 1.3 FIN (1.3.6–1.3.14) + TRANSITION 1.4
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.3 — fin</span>
+  </div>
+
+  <p>
+    Au-delà des grandes fonctions économiques, l'immobilier couvre l'intégralité du spectre de la vie humaine. Chacune des fonctions suivantes génère un segment de marché distinct, avec ses propres acteurs et sa propre économie.
+  </p>
+
+  <div class="grid-2">
+    <div class="mini-card" style="border-top: 3px solid #0891b2;">
+      <div class="mini-label">1.3.6 — Se déplacer</div>
+      <p style="font-size:9.5pt; margin:0;">Gares, aéroports, parkings, stations de recharge — l'immobilier de mobilité est une catégorie à part entière. Les grandes gares ferroviaires sont devenues des centres commerciaux et de services générant des flux de valorisation considérables. En Suisse, les CFF sont l'un des plus grands propriétaires fonciers du pays.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #7c3aed;">
+      <div class="mini-label">1.3.7 — Se divertir</div>
+      <p style="font-size:9.5pt; margin:0;">Stades, cinémas, salles de concert, parcs de loisirs, casinos — l'immobilier de divertissement suit les tendances culturelles et démographiques. Sa valorisation dépend étroitement de la fréquentation et des droits d'exploitation, ce qui en fait l'un des actifs les plus risqués et les plus spécialisés du secteur.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #16a34a;">
+      <div class="mini-label">1.3.8 — Étudier</div>
+      <p style="font-size:9.5pt; margin:0;">Campus universitaires, résidences étudiantes, grandes écoles — l'immobilier académique bénéficie d'une demande structurelle soutenue dans les villes universitaires. En Suisse, la pression sur les logements étudiants à Lausanne, Genève ou Zurich reste chronique, générant des opportunités pour les investisseurs spécialisés dans le résidentiel géré.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #dc2626;">
+      <div class="mini-label">1.3.9 — Se soigner</div>
+      <p style="font-size:9.5pt; margin:0;">Hôpitaux, cliniques, cabinets médicaux, laboratoires, life sciences — l'immobilier de santé est l'un des segments les plus défensifs du marché : la demande est peu corrélée aux cycles économiques. Le vieillissement démographique européen en fait une classe d'actifs en croissance structurelle pour les prochaines décennies.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #d97706;">
+      <div class="mini-label">1.3.10 — Vieillir</div>
+      <p style="font-size:9.5pt; margin:0;">EMS, résidences seniors avec services, appartements adaptés, résidences médicalisées — le « silver economy real estate » est l'un des grands paris structurels de l'investissement immobilier européen. En Suisse, le nombre de personnes de plus de 80 ans devrait doubler d'ici 2040.<sup class="ref"><a href="#fn12-1" id="ref12-1">12</a></sup></p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #0f766e;">
+      <div class="mini-label">1.3.11 — Investir</div>
+      <p style="font-size:9.5pt; margin:0;">L'immobilier comme fonction d'investissement est circulaire : c'est l'actif qui sert de support à lui-même. Les immeubles de rendement, les fonds immobiliers, les REIT — tous reposent sur la capacité des autres fonctions (loger, travailler, stocker…) à générer des flux locatifs stables et valorisables.</p>
+    </div>
+  </div>
+
+  <!-- 1.3.12 à 1.3.14 -->
+  <div class="grid-3" style="margin-top:10px;">
+    <div class="mini-card mc-gray">
+      <div class="mini-label">1.3.12 — Transmettre</div>
+      <p style="font-size:9pt; margin:0;">L'immobilier est le principal vecteur de transmission patrimoniale intergénérationnelle. En Suisse, il représente en moyenne 60 % du patrimoine des ménages propriétaires.<sup class="ref"><a href="#fn12-2" id="ref12-2">13</a></sup> Cette fonction successorale crée des comportements d'achat irrationnels — et des inégalités de capital intergénérationnelles croissantes.</p>
+    </div>
+    <div class="mini-card mc-gray">
+      <div class="mini-label">1.3.13 — Vie sociale</div>
+      <p style="font-size:9pt; margin:0;">Espaces publics, places, marchés, salles communautaires, lieux de culte — l'immobilier structure la sociabilité. Ces espaces ne génèrent souvent aucun revenu marchand, mais leur présence ou absence conditionne la qualité de vie urbaine et, in fine, la valeur des actifs résidentiels environnants.</p>
+    </div>
+    <div class="mini-card mc-gray">
+      <div class="mini-label">1.3.14 — Espace urbain</div>
+      <p style="font-size:9pt; margin:0;">Le bâti ne suit pas la ville — il la crée. Le découpage parcellaire, la hauteur des immeubles, la mixité des usages, la densité : chaque décision immobilière est une décision urbaine. C'est pourquoi l'urbanisme et l'immobilier sont indissociables — une réalité que développent en profondeur les Chapitres 7 et 8.</p>
+    </div>
+  </div>
+
+  <div class="card card-key" style="margin-top:12px;">
+    <div class="card-label">À retenir — l'immobilier comme système</div>
+    Ces quatorze fonctions ne sont pas indépendantes. Elles s'alimentent mutuellement : un quartier qui loge bien attire des travailleurs ; des travailleurs attirent des commerces ; des commerces renforcent la valeur résidentielle. L'immobilier est un écosystème — et c'est pourquoi analyser un actif isolément sans comprendre ses fonctions environnantes est toujours une erreur.
+  </div>
+
+  <!-- Transition vers 1.4 -->
+  <div class="section-header" style="margin-top:16px;">
+    <div class="section-num">→ Section 1.4</div>
+    <div class="section-title" style="font-size:13pt; border-color:#94a3b8; color: var(--muted);">L'immobilier comme classe d'actifs — rendements, risques et diversification</div>
+  </div>
+  <p>
+    Maintenant que nous connaissons les fonctions de l'immobilier, il est temps de le regarder avec les yeux d'un investisseur : revenus locatifs, appréciation du capital, protection contre l'inflation, et les risques qui viennent avec.
+  </p>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn12-1"><sup>12</sup> Office fédéral de la statistique (OFS), <em>Scénarios de l'évolution de la population 2020–2070</em>, 2020. Projection du nombre de personnes âgées de 80 ans et plus en Suisse.</p>
+      <p id="fn12-2"><sup>13</sup> Office fédéral de la statistique (OFS), <em>Enquête sur les revenus et les conditions de vie (SILC)</em>, 2022. Structure du patrimoine des ménages propriétaires de leur logement en Suisse.</p>
+    </div>
+    <span>Page 12</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 13 — SECTION 1.4 (1.4.1–1.4.5)
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.4</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">1.4</div>
+    <div class="section-title">L'immobilier comme classe d'actifs</div>
+  </div>
+
+  <p>
+    Placé aux côtés des actions, des obligations et des matières premières, l'immobilier forme la quatrième grande classe d'actifs des portefeuilles institutionnels modernes. Mais c'est une classe d'actifs à double visage : d'un côté, des sources de rendement attractives et relativement stables ; de l'autre, des risques spécifiques qui ne ressemblent à aucun autre actif. Maîtriser les deux faces est indispensable pour tout professionnel qui touche à l'immobilier, qu'il soit investisseur, analyste, banquier ou gestionnaire.
+  </p>
+
+  <!-- 1.4.1 Revenus locatifs -->
+  <div class="sub-section">
+    <span class="sub-num">1.4.1</span>
+    <div class="sub-title">Revenus locatifs — le moteur de cash-flow</div>
+    <p>
+      Le revenu locatif est la promesse fondamentale de l'investissement immobilier : un flux régulier, relativement prévisible, généré par l'occupation du bien. Ce revenu brut, diminué des charges d'exploitation (entretien, gestion, assurances, impôts fonciers, vacance), donne le <strong>revenu net</strong>, base de toute évaluation professionnelle. En Suisse, les rendements nets des immeubles résidentiels oscillent typiquement entre 2,5 % et 4,5 % selon la localisation et la qualité du bien — des niveaux modestes en valeur absolue, mais stables et résilients sur le long terme.<sup class="ref"><a href="#fn13-1" id="ref13-1">14</a></sup>
+    </p>
+    <div class="card card-def">
+      <div class="card-label">Formule de base</div>
+      <strong>Rendement net = Loyers annuels bruts − Charges / Valeur de marché du bien</strong>. Ce ratio, appelé taux de capitalisation ou <em>cap rate</em>, est l'indicateur de rendement immédiat le plus utilisé dans la profession. Un cap rate de 3 % signifie qu'au prix payé, le bien génère un rendement net annuel de 3 % avant financement.
+    </div>
+  </div>
+
+  <!-- 1.4.2 Appréciation du capital -->
+  <div class="sub-section">
+    <span class="sub-num">1.4.2</span>
+    <div class="sub-title">Appréciation du capital — la plus-value comme deuxième moteur</div>
+    <p>
+      Au-delà du loyer, un bien immobilier bien situé tend à s'apprécier avec le temps. Dans les grandes agglomérations suisses, les prix immobiliers résidentiels ont progressé en moyenne de +3 à +5 % par an sur les vingt dernières années — bien au-dessus de l'inflation.<sup class="ref"><a href="#fn13-2" id="ref13-2">15</a></sup> Cette appréciation n'est pas garantie : elle dépend de la localisation, du cycle de marché et de la qualité de l'actif. Mais sur un horizon long, un bien bien situé combine revenu locatif et plus-value latente — c'est le double moteur de la performance immobilière.
+    </p>
+  </div>
+
+  <!-- 1.4.3 Inflation -->
+  <div class="sub-section">
+    <span class="sub-num">1.4.3</span>
+    <div class="sub-title">Protection partielle contre l'inflation — une couverture imparfaite mais réelle</div>
+    <p>
+      L'immobilier est souvent présenté comme un rempart contre l'inflation. La réalité est plus nuancée : les loyers sont partiellement indexés sur l'inflation (via l'indice des prix à la consommation ou le taux hypothécaire de référence), les coûts de construction et de remplacement augmentent avec l'inflation, et la valeur réelle des dettes hypothécaires diminue quand les prix montent. Cette protection n'est cependant pas parfaite : en période de forte inflation accompagnée de hausse de taux, la valeur des actifs immobiliers peut se corriger malgré la hausse des loyers.
+    </p>
+  </div>
+
+  <!-- 1.4.4 Diversification -->
+  <div class="sub-section">
+    <span class="sub-num">1.4.4</span>
+    <div class="sub-title">Diversification de portefeuille — la corrélation faible comme atout</div>
+    <p>
+      L'immobilier présente historiquement une faible corrélation avec les marchés actions et obligataires. Autrement dit, quand la Bourse s'effondre, l'immobilier ne chute pas nécessairement à la même vitesse ni dans les mêmes proportions. Cette propriété en fait un outil de diversification précieux pour les grands portefeuilles institutionnels. En Suisse, les caisses de pension allouent en moyenne 20 à 25 % de leurs actifs à l'immobilier direct ou indirect.<sup class="ref"><a href="#fn13-3" id="ref13-3">16</a></sup>
+    </p>
+  </div>
+
+  <!-- 1.4.5 Rendement ajusté du risque -->
+  <div class="sub-section">
+    <span class="sub-num">1.4.5</span>
+    <div class="sub-title">Rendement ajusté du risque — la vraie mesure de performance</div>
+    <p>
+      Comparer un rendement immobilier de 3,5 % à un rendement obligataire de 2 % sans tenir compte des risques respectifs serait une erreur. L'immobilier comporte une prime d'illiquidité, une prime de complexité opérationnelle et un risque idiosyncratique (lié à l'actif spécifique) que les obligations d'État n'ont pas. Le ratio de Sharpe adapté à l'immobilier — ou le <em>risk-adjusted return</em> — est l'outil qui permet de comparer honnêtement les classes d'actifs entre elles.
+    </p>
+  </div>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn13-1"><sup>14</sup> IAZI AG / Wuest Partner (2024). <em>Swiss Property Benchmark</em>. Rendements nets moyens par typologie et région en Suisse.</p>
+      <p id="fn13-2"><sup>15</sup> Swiss National Bank (BNS), <em>Données sur les prix immobiliers résidentiels</em>, série historique 2004–2024. snb.ch</p>
+      <p id="fn13-3"><sup>16</sup> Contrôle fédéral des finances / Commission de haute surveillance de la prévoyance professionnelle (CHS PP), <em>Rapport sur la situation financière des institutions de prévoyance</em>, 2023.</p>
+    </div>
+    <span>Page 13</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 14 — SECTION 1.4 FIN (1.4.6–1.4.11) + TRANSITION 1.5
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.4 — risques</span>
+  </div>
+
+  <p>
+    Tout investissement comporte des risques. L'immobilier ne fait pas exception — et ses risques sont souvent sous-estimés par les investisseurs non avertis, séduits par l'apparente solidité de la « pierre ». En réalité, l'immobilier concentre des risques multiples, hétérogènes et parfois difficiles à quantifier. Les connaître est la première condition pour les gérer.
+  </p>
+
+  <div class="grid-2">
+    <div class="mini-card" style="border-top: 3px solid #dc2626;">
+      <div class="mini-label">1.4.6 — Risque de vacance</div>
+      <p style="font-size:9.5pt; margin:0;">Un bien non loué ne génère aucun revenu mais continue de coûter : charges, intérêts hypothécaires, entretien. Le taux de vacance est l'indicateur de santé le plus immédiat d'un marché locatif. En Suisse, il est historiquement bas dans les centres urbains (Genève &lt; 0,5 %, Zurich ~0,7 %), mais peut dépasser 3 à 5 % dans certains districts ruraux éloignés.<sup class="ref"><a href="#fn14-1" id="ref14-1">17</a></sup></p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #d97706;">
+      <div class="mini-label">1.4.7 — Risque de taux</div>
+      <p style="font-size:9.5pt; margin:0;">La remontée des taux directeurs de la BNS et de la BCE entre 2022 et 2023 a démontré la sensibilité des valorisations immobilières aux taux d'intérêt. Quand le coût du crédit augmente, les acheteurs peuvent moins emprunter, la demande faiblit et les prix s'ajustent. Les portefeuilles hypothécaires à taux variable sont les premiers exposés lors d'un cycle de hausse.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #7c3aed;">
+      <div class="mini-label">1.4.8 — Risque réglementaire</div>
+      <p style="font-size:9.5pt; margin:0;">Une modification législative peut bouleverser le rendement d'un portefeuille du jour au lendemain : blocage des loyers, durcissement des normes énergétiques (CECB, réglementation thermique), extension de la Lex Koller, nouvelles règles de zonage. En Suisse, la démocratie directe ajoute une couche de risque spécifique : une initiative populaire acceptée peut redessiner les règles du marché en quelques mois.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #0891b2;">
+      <div class="mini-label">1.4.9 — Risque de liquidité</div>
+      <p style="font-size:9.5pt; margin:0;">En période de crise, les acheteurs se rarifient et les délais de vente s'allongent considérablement. Un investisseur contraint de vendre rapidement — suite à un besoin de liquidités ou un appel de marge — peut être obligé de céder son bien avec une décote significative. L'illiquidité, qui était une prime en phase calme, devient un piège en phase de stress.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #16a34a;">
+      <div class="mini-label">1.4.10 — Risque ESG</div>
+      <p style="font-size:9.5pt; margin:0;">Les actifs immobiliers énergivores, mal classés ou écologiquement déficients font face à un risque croissant de dévalorisation (« stranded assets ») à mesure que les normes environnementales se durcissent. En Europe, la taxonomie verte de l'UE et les exigences de reporting ESG des investisseurs institutionnels créent une pression structurelle en faveur des actifs verts — et contre les actifs bruns.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #64748b;">
+      <div class="mini-label">1.4.11 — Risque de concentration</div>
+      <p style="font-size:9.5pt; margin:0;">Un portefeuille immobilier concentré sur une seule typologé (ex : bureaux uniquement) ou une seule géographie (ex : Genève uniquement) est exposé à un choc sectoriel ou local sans amortisseur. La diversification par typologie, géographie et profil de locataires est le principal levier de réduction du risque en gestion de portefeuille immobilier (voir Chapitre 26).</p>
+    </div>
+  </div>
+
+  <div class="card card-key" style="margin-top:14px;">
+    <div class="card-label">Synthèse — la matrice rendement / risque</div>
+    L'immobilier n'est pas un actif « sûr » au sens financier du terme. C'est un actif <strong>résilient</strong> sur le long terme, mais exposé à des risques multiples sur le court et moyen terme. Sa supériorité sur les obligations réside dans sa prime de rendement et son potentiel d'appréciation ; sa supériorité sur les actions réside dans sa stabilité relative et sa faible volatilité apparent. C'est cette position intermédiaire unique qui en fait un pilier inévitable des portefeuilles institutionnels bien construits.
+  </div>
+
+  <!-- Transition vers 1.5 -->
+  <div class="section-header" style="margin-top:16px;">
+    <div class="section-num">→ Section 1.5</div>
+    <div class="section-title" style="font-size:13pt; border-color:#94a3b8; color: var(--muted);">L'immobilier comme système social</div>
+  </div>
+  <p>
+    Après la lecture financière, la lecture sociétale : l'immobilier comme vecteur de pouvoir, d'inégalités, de marqueurs sociaux et d'infrastructure collective. Une dimension que le professionnel moderne ne peut plus ignorer.
+  </p>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn14-1"><sup>17</sup> Office fédéral du logement (OFL), <em>Recensement des logements vacants</em>, juin 2023. Taux de logements vacants par canton et commune en Suisse.</p>
+    </div>
+    <span>Page 14</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 15 — SECTION 1.5 + CLÔTURE CHAPITRE 1
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 1 — Qu'est-ce que l'immobilier ?</span>
+    <span class="page-info">Section 1.5 — fin du chapitre</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">1.5</div>
+    <div class="section-title">L'immobilier comme système social</div>
+  </div>
+
+  <p>
+    Derrière chaque transaction immobilière, derrière chaque loyer encaissé ou chaque permis de construire délivré, il y a une réalité sociale. L'immobilier n'est pas neutre : il distribue l'espace, concentre ou redistribue les richesses, façonne les identités et détermine les opportunités de vie. Ignorer cette dimension sociale, c'est avoir une compréhension incomplète — et parfois dangereuse — de ce que l'on gère.
+  </p>
+
+  <!-- 1.5.1 Besoin fondamental -->
+  <div class="sub-section">
+    <span class="sub-num">1.5.1</span>
+    <div class="sub-title">Logement comme besoin fondamental — la base de la pyramide</div>
+    <p>
+      Dans la hiérarchie des besoins de Maslow, le logement se situe au premier niveau : les besoins physiologiques et de sécurité.<sup class="ref"><a href="#fn15-1" id="ref15-1">18</a></sup> Sans toit stable, il est impossible de travailler durablement, d'élever des enfants, de se soigner, d'étudier. C'est pourquoi le droit au logement est inscrit dans de nombreuses constitutions et déclarations de droits fondamentaux — et pourquoi les politiques publiques du logement sont, partout dans le monde, un enjeu politique majeur que l'immobilier professionnel ne peut pas ignorer.
+    </p>
+  </div>
+
+  <!-- 1.5.2 + 1.5.3 grid -->
+  <div class="grid-2">
+    <div class="mini-card" style="border-top: 3px solid #1e40af;">
+      <div class="mini-label">1.5.2 — Propriété comme pouvoir économique</div>
+      <p style="font-size:9.5pt; margin:0;">Posséder un bien immobilier, c'est accéder à une forme de capital qui s'auto-finance partiellement via les loyers économisés ou perçus, qui sert de garantie pour emprunter davantage, et qui se transmet aux générations suivantes. En Suisse, les propriétaires affichent un patrimoine médian <strong>7 à 10 fois supérieur</strong> à celui des locataires — un écart structurel qui creuse les inégalités intergénérationnelles.<sup class="ref"><a href="#fn15-2" id="ref15-2">19</a></sup></p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #7c3aed;">
+      <div class="mini-label">1.5.3 — Immobilier comme marqueur social</div>
+      <p style="font-size:9.5pt; margin:0;">L'adresse est un marqueur d'identité sociale puissant. Vivre à Genf-Seebach ou à Zurich-Seefeld, dans un HLM de banlieue ou dans un penthouse du centre — ces choix de localisation déterminent les écoles fréquentées, les réseaux professionnels, les services accessibles et, in fine, les trajectoires de vie. La géographie résidentielle est une géographie des opportunités.</p>
+    </div>
+  </div>
+
+  <!-- 1.5.4 à 1.5.7 grid -->
+  <div class="grid-2" style="margin-top:10px;">
+    <div class="mini-card" style="border-top: 3px solid #dc2626;">
+      <div class="mini-label">1.5.4 — Outil politique</div>
+      <p style="font-size:9.5pt; margin:0;">Le logement est l'un des instruments de politique économique et sociale les plus puissants dont dispose un État : contrôle des loyers, logements subventionnés, zones à développement prioritaire, déductions fiscales pour propriétaires, allocations logement. Ces choix politiques redistribuent des milliards et reconfigurent les marchés — parfois avec des effets inverses à ceux escomptés (effets de bord du blocage des loyers sur l'offre locative).</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #0f766e;">
+      <div class="mini-label">1.5.5 — Infrastructure collective</div>
+      <p style="font-size:9.5pt; margin:0;">Écoles, bibliothèques, piscines, parcs, hôpitaux publics, centres communautaires — l'immobilier public structure la vie collective et conditionne l'attractivité résidentielle d'un quartier. Un investisseur avisé analyse toujours la qualité des équipements collectifs environnants : ils sont des déterminants silencieux mais puissants de la valeur de localisation.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #b45309;">
+      <div class="mini-label">1.5.6 — Source d'inégalités</div>
+      <p style="font-size:9.5pt; margin:0;">La hausse des prix immobiliers crée un fossé croissant entre propriétaires (qui s'enrichissent passivement) et locataires (dont le loyer absorbe une part croissante du revenu). La gentrification chasse les populations modestes des centres-villes. Ces dynamiques alimentent des tensions sociales et politiques qui finissent toujours par se traduire en régulation — ou en crise.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #16a34a;">
+      <div class="mini-label">1.5.7 — Moteur de développement urbain</div>
+      <p style="font-size:9.5pt; margin:0;">L'immobilier est un catalyseur de transformation urbaine. Un grand projet de développement — quartier mixte, campus technologique, réhabilitation de friche industrielle — peut redessiner l'économie d'un territoire entier en quelques années. En Suisse, les exemples des Quartiers Nord de Zurich ou du quartier de Sébeillon à Lausanne illustrent ce rôle moteur.</p>
+    </div>
+  </div>
+
+  <!-- Clôture du Chapitre 1 -->
+  <div class="card card-key" style="margin-top:14px; border-left: 4px solid var(--navy);">
+    <div class="card-label" style="color: var(--navy);">Conclusion du Chapitre 1 — Ce qu'il faut retenir</div>
+    L'immobilier est simultanément un terrain, un bâtiment, un droit, un revenu, une valeur, une fonction sociale, une classe d'actifs et un système politique. Il ne se réduit à aucune de ces dimensions prise isolément. C'est cette <strong>complexité multidimensionnelle</strong> qui rend sa maîtrise si exigeante — et si précieuse. Tous les chapitres qui suivent développent une de ces dimensions en profondeur.
+  </div>
+
+  <!-- Transition vers Chapitre 2 -->
+  <div class="section-header" style="margin-top:16px; background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);">
+    <div class="section-num" style="color: rgba(255,255,255,0.7);">→ Chapitre 2</div>
+    <div class="section-title" style="color: #fff; border-color: rgba(255,255,255,0.3); font-size:13pt;">Les grandes typologies d'actifs immobiliers</div>
+  </div>
+  <p>
+    Maintenant que nous savons ce qu'est l'immobilier dans toute sa complexité, il faut apprendre à le classifier. Car « l'immobilier » au singulier est une abstraction — en réalité, il s'agit d'une famille d'actifs radicalement différents, dont les logiques économiques, les locataires, les cycles et les méthodes de valorisation divergent profondément. C'est l'objet du Chapitre 2.
+  </p>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn15-1"><sup>18</sup> Maslow, A. H. (1943). A Theory of Human Motivation. <em>Psychological Review</em>, 50(4), 370–396. Le logement s'inscrit dans les besoins de sécurité (niveau 2) de la hiérarchie.</p>
+      <p id="fn15-2"><sup>19</sup> Office fédéral de la statistique (OFS), <em>Enquête sur les revenus et les conditions de vie (SILC)</em>, 2022. Patrimoine médian des ménages propriétaires vs locataires en Suisse.</p>
+    </div>
+    <span>Page 15</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 16 — CHAPITRE 2 OPENER
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="chapter-deco"></div>
+  <div class="chapter-opener">
+    <div class="chapter-part-tag">Partie I — Comprendre l'immobilier comme système global</div>
+    <div class="chapter-num">Chapitre 2</div>
+    <div class="chapter-title">Les grandes typologies<br>d'actifs immobiliers</div>
+    <div class="chapter-intro">
+      « L'immobilier », dit-on — comme s'il s'agissait d'un marché unique, homogène, obéissant à une seule logique. C'est l'une des idées reçues les plus répandues et les plus dangereuses du secteur. En réalité, un immeuble de bureaux prime à Genève, un entrepôt logistique près de Bâle, une résidence médicalisée en Valais et un data center à Zurich n'ont presque rien en commun — sinon d'être fixés au sol. Les louer, les financer, les gérer et les valoriser nécessite des compétences, des outils et des raisonnements radicalement différents.
+    </div>
+  </div>
+
+  <p>
+    Ce chapitre est un voyage à travers les huit grandes familles d'actifs immobiliers. Pour chacune, nous allons comprendre qui loue, pourquoi, à quel prix, sur quelle durée, avec quels risques et quelles perspectives. Nous terminerons par une grille de comparaison systématique qui vous permettra d'évaluer n'importe quelle opportunité d'investissement avec une grille commune.
+  </p>
+
+  <div class="pull-quote">
+    « Investir dans l'immobilier sans distinguer les typologies, c'est comme investir en Bourse sans distinguer les secteurs. La forme est la même — la logique est entièrement différente. »
+  </div>
+
+  <p>
+    Chaque famille d'actifs a ses propres <strong>locataires types</strong>, ses propres <strong>durées de bail</strong>, sa propre <strong>sensibilité aux cycles</strong>, ses propres <strong>normes techniques</strong> et ses propres <strong>méthodes de valorisation</strong>. Maîtriser ces distinctions, c'est passer du statut de généraliste à celui de spécialiste — et dans l'immobilier professionnel, la spécialisation est souvent la source d'alpha.
+  </p>
+
+  <div class="grid-3" style="margin-top:20px;">
+    <div class="mini-card mc-blue"><div class="mini-label">2.1 Résidentiel</div><p style="font-size:8.5pt; margin:0;">Logements, PPE, coopératives, coliving, résidences spécialisées. Le plus grand marché en volume.</p></div>
+    <div class="mini-card mc-gold"><div class="mini-label">2.2 Bureaux</div><p style="font-size:8.5pt; margin:0;">Du prime au flex. Marché en profonde mutation post-Covid.</p></div>
+    <div class="mini-card mc-green"><div class="mini-label">2.3 Retail</div><p style="font-size:8.5pt; margin:0;">High street, centres commerciaux, proximité. Sous pression du e-commerce.</p></div>
+    <div class="mini-card mc-purple"><div class="mini-label">2.4 Logistique</div><p style="font-size:8.5pt; margin:0;">Entrepôts, last mile, froid. L'actif star de la décennie.</p></div>
+    <div class="mini-card mc-red"><div class="mini-label">2.5 Hôtellerie</div><p style="font-size:8.5pt; margin:0;">Hôtels, resorts, Airbnb. Forte saisonnalité, baux opérationnels.</p></div>
+    <div class="mini-card mc-gray"><div class="mini-label">2.6 Santé</div><p style="font-size:8.5pt; margin:0;">EMS, cliniques, life sciences. Défensif et démographiquement soutenu.</p></div>
+    <div class="mini-card mc-blue"><div class="mini-label">2.7 Alternatif</div><p style="font-size:8.5pt; margin:0;">Data centers, self-storage, télécom, énergie. Nouveaux actifs institutionnels.</p></div>
+    <div class="mini-card mc-gold"><div class="mini-label">2.8 Public</div><p style="font-size:8.5pt; margin:0;">Écoles, hôpitaux, PPP. Hors marché traditionnel, mais croissant.</p></div>
+    <div class="mini-card mc-green"><div class="mini-label">2.9 Comparatif</div><p style="font-size:8.5pt; margin:0;">Grille sur 13 critères : rendement, risque, liquidité, ESG…</p></div>
+  </div>
+
+  <div class="page-footer">
+    <span>Real Estate Fundamentals · Nvar Maley · 2026</span>
+    <span>Page 16</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 17 — SECTION 2.1 (2.1.1–2.1.6)
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 2 — Les grandes typologies d'actifs immobiliers</span>
+    <span class="page-info">Section 2.1</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">2.1</div>
+    <div class="section-title">L'immobilier résidentiel</div>
+    <div class="section-lead">Le marché le plus large, le plus politique et le plus émotionnel de tous.</div>
+  </div>
+
+  <p>
+    Le résidentiel est la colonne vertébrale de l'immobilier mondial. En volume de transactions, en nombre d'actifs, en impact social — aucun autre segment n'approche son ampleur. En Suisse, le parc résidentiel représente plus de 70 % du stock bâti total.<sup class="ref"><a href="#fn17-1" id="ref17-1">20</a></sup> Mais « résidentiel » est lui-même une famille hétérogène : entre un immeuble locatif institutionnel et une villa de luxe, entre un micro-logement étudiant et une résidence senior médicalisée, les logiques économiques sont fondamentalement différentes.
+  </p>
+
+  <!-- 2.1.1 Immeubles locatifs -->
+  <div class="sub-section">
+    <span class="sub-num">2.1.1</span>
+    <div class="sub-title">Immeubles locatifs — le pain quotidien de l'investisseur suisse</div>
+    <p>
+      L'immeuble locatif (<em>Renditeliegenschaft</em>) est la forme la plus classique de l'investissement immobilier résidentiel en Suisse. Il s'agit d'un bâtiment entier — de quelques appartements à plusieurs dizaines — détenu par un seul propriétaire qui loue les logements à des tiers. Le revenu est constitué des loyers nets, et la valeur du bien est directement liée à la capitalisation de ces loyers (méthode DCF ou taux de capitalisation). En Suisse, les rendements nets d'un immeuble locatif bien situé oscillent entre 2,5 % et 4 % — faibles en valeur absolue, mais stables et sécurisés.<sup class="ref"><a href="#fn17-2" id="ref17-2">21</a></sup>
+    </p>
+    <div class="card card-key">
+      <div class="card-label">Spécificité suisse</div>
+      En Suisse, les loyers résidentiels sont légalement encadrés par le taux hypothécaire de référence (<em>Referenzzinssatz</em>). Toute hausse de loyer doit être justifiée par une hausse du taux de référence, une hausse des coûts ou des travaux à valeur ajoutée. Cette contrainte légale rend les revenus locatifs très prévisibles — mais limite aussi la flexibilité tarifaire vers le haut.
+    </div>
+  </div>
+
+  <!-- 2.1.2 / 2.1.3 Appartements + PPE -->
+  <div class="sub-section">
+    <span class="sub-num">2.1.2 — 2.1.3</span>
+    <div class="sub-title">Appartements individuels et PPE — l'accès à la propriété en Suisse</div>
+    <p>
+      Un appartement individuel peut être détenu en pleine propriété dans le cadre d'une <strong>propriété par étages (PPE)</strong>, le régime suisse équivalent à la copropriété française ou au condominium américain. Chaque copropriétaire détient sa quote-part du bâtiment et contribue aux charges communes via le fonds de rénovation. La PPE est régie par les articles 712a et suivants du Code civil suisse.<sup class="ref"><a href="#fn17-3" id="ref17-3">22</a></sup> Elle est le mode d'accession à la propriété le plus répandu pour les ménages — mais elle implique des règles de gouvernance collective (assemblée des copropriétaires, règlement d'immeuble) qui peuvent créer des tensions et ralentir les décisions.
+    </p>
+  </div>
+
+  <!-- 2.1.4 Villas -->
+  <div class="sub-section">
+    <span class="sub-num">2.1.4</span>
+    <div class="sub-title">Villas — le rêve et ses contraintes</div>
+    <p>
+      La villa individuelle — maison individuelle avec jardin — représente le segment résidentiel le plus émotionnel. En Suisse, elle est rare en zone urbaine dense et réservée aux zones suburbaines ou rurales. Sur le plan investissement, la villa est généralement moins efficiente qu'un immeuble locatif : elle génère peu ou pas de revenu locatif si occupée par le propriétaire, ses coûts d'entretien par m² sont élevés, et sa liquidité à la revente est plus longue. En revanche, elle peut offrir une plus-value significative dans les zones prisées.
+    </p>
+  </div>
+
+  <!-- 2.1.5 / 2.1.6 Étudiants / Seniors -->
+  <div class="sub-section">
+    <span class="sub-num">2.1.5 — 2.1.6</span>
+    <div class="sub-title">Logements étudiants et résidences seniors — le résidentiel spécialisé</div>
+    <p>
+      Ces deux sous-segments partagent une même logique : ils s'adressent à une population aux besoins spécifiques, générant des revenus légèrement supérieurs au résidentiel standard en échange d'une gestion plus intensive. Les <strong>logements étudiants</strong> bénéficient d'une demande structurelle forte dans les villes universitaires (Lausanne, Zurich, Genève, Berne) — mais avec une rotation locative élevée et des loyers légèrement inférieurs. Les <strong>résidences seniors autonomes</strong> (à ne pas confondre avec les EMS médicalisés) offrent des services de conciergerie, de restauration et d'animation, générant des revenus mixtes (loyer + services) et des baux plus longs.
+    </p>
+    <div class="card card-example">
+      <div class="card-label">Exemple suisse</div>
+      La Fondation pour l'Accueil des Étudiants de l'EPFL (FMEL) gère plus de 3 000 logements étudiants sur le campus de Lausanne — l'un des plus grands opérateurs de ce segment en Suisse. Les loyers sont subventionnés et contrôlés, ce qui crée un marché parallèle très différent du résidentiel classique.
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn17-1"><sup>20</sup> Office fédéral de la statistique (OFS), <em>Statistique des bâtiments et logements</em>, 2023. Répartition du stock bâti suisse par destination.</p>
+      <p id="fn17-2"><sup>21</sup> IAZI AG (2024). <em>Rendement des immeubles de rendement résidentiels en Suisse</em>. Benchmark annuel par région.</p>
+      <p id="fn17-3"><sup>22</sup> Code civil suisse (CC), art. 712a–712t : régime de la propriété par étages (PPE).</p>
+    </div>
+    <span>Page 17</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 18 — SECTION 2.1 FIN (2.1.7–2.1.13) + TRANSITION 2.2
+═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo-text">Chapitre 2 — Les grandes typologies d'actifs immobiliers</span>
+    <span class="page-info">Section 2.1 — fin</span>
+  </div>
+
+  <!-- 2.1.7 Logements sociaux -->
+  <div class="sub-section">
+    <span class="sub-num">2.1.7</span>
+    <div class="sub-title">Logements sociaux — l'immobilier au service de la collectivité</div>
+    <p>
+      Le logement social désigne les logements à loyer réduit, subventionnés par des fonds publics ou parapublics, destinés aux ménages à revenus modestes. En Suisse, le logement social est géré par les cantons, les communes et des fondations de droit public. Il représente environ 4 % du parc résidentiel total — un pourcentage faible par rapport à la France (17 %) ou aux Pays-Bas (30 %).<sup class="ref"><a href="#fn18-1" id="ref18-1">23</a></sup> Pour l'investisseur privé, ce segment est généralement inaccessible directement — mais il influence indirectement les loyers du marché libre dans les zones où il est présent en volume.
+    </p>
+  </div>
+
+  <!-- 2.1.8 à 2.1.13 en grille -->
+  <div class="grid-2">
+    <div class="mini-card" style="border-top: 3px solid #16a34a;">
+      <div class="mini-label">2.1.8 — Coopératives de logement</div>
+      <p style="font-size:9.5pt; margin:0;">Les coopératives sont une spécificité forte du marché suisse. Le locataire-coopérateur verse une part sociale (5 000–30 000 CHF) et bénéficie en échange d'un loyer inférieur au marché et d'un droit d'usage durable. Zurich compte plus de 25 % de logements coopératifs — un modèle apprécié pour sa stabilité sociale et politique. Ces biens ne sont pas accessibles à l'investissement privé direct.<sup class="ref"><a href="#fn18-2" id="ref18-2">24</a></sup></p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #7c3aed;">
+      <div class="mini-label">2.1.9 — Coliving</div>
+      <p style="font-size:9.5pt; margin:0;">Le coliving est un modèle hybride entre la résidence étudiante et l'appartement meublé : espaces privatifs (chambre ou studio) combinés à des espaces communs (cuisine, salon, salle de travail) et des services inclus (wifi, nettoyage, événements). Il cible les jeunes actifs urbains mobiles. En Suisse, le segment est encore émergent mais croît fortement dans les grandes villes, avec des loyers au m² supérieurs au standard.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #0891b2;">
+      <div class="mini-label">2.1.10 — Micro-logements</div>
+      <p style="font-size:9.5pt; margin:0;">Moins de 30 m², studio optimisé, souvent meublé — le micro-logement répond à la pression foncière extrême des villes suisses. Il génère un loyer au m² nettement supérieur au standard (jusqu'à +40 % sur Genève ou Zurich) et attire les profils mobiles (expatriés, pendulaires). La contrainte : une gestion locative plus intensive et une rotation élevée.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #d97706;">
+      <div class="mini-label">2.1.11 — Résidences de service</div>
+      <p style="font-size:9.5pt; margin:0;">Appartements meublés loués à la semaine ou au mois, avec services hôteliers partiels (réception, ménage, wifi). Elles ciblent les expatriés, les salariés en mission et les relocalisations temporaires. Hybride entre hôtel et résidentiel, elles génèrent des revenus plus élevés mais aussi plus volatils selon les cycles économiques et les politiques d'accueil des entreprises.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #dc2626;">
+      <div class="mini-label">2.1.12 — Résidences secondaires</div>
+      <p style="font-size:9.5pt; margin:0;">Chalets alpins, appartements en station, résidences côtières — les résidences secondaires sont fortement régulées en Suisse par la <strong>Lex Weber</strong> (initiative sur les résidences secondaires, 2012), qui plafonne à 20 % la part de résidences secondaires dans toute commune suisse.<sup class="ref"><a href="#fn18-3" id="ref18-3">25</a></sup> Cette contrainte a gelé la construction dans de nombreuses stations alpines, soutenant les valeurs des biens existants.</p>
+    </div>
+    <div class="mini-card" style="border-top: 3px solid #1e40af;">
+      <div class="mini-label">2.1.13 — Immobilier de luxe</div>
+      <p style="font-size:9.5pt; margin:0;">Penthouses, villas avec vue lac, propriétés historiques — le segment luxe obéit à des logiques de marché distinctes : faible corrélation avec les cycles économiques ordinaires, clientèle internationale (soumise à la Lex Koller pour les non-résidents), pricing dicté par la rareté et le prestige. Genève, Zurich, Verbier et Gstaad sont les places fortes du luxe résidentiel suisse, avec des prix au m² parmi les plus élevés d'Europe.</p>
+    </div>
+  </div>
+
+  <div class="card card-key" style="margin-top:12px;">
+    <div class="card-label">Synthèse 2.1 — Résidentiel</div>
+    Le résidentiel n'est pas un marché mais une constellation de sous-marchés. Un même immeuble peut relever simultanément de la PPE, du locatif et du coliving selon son exploitation. La clé pour l'investisseur : identifier le sous-segment cible, ses locataires types, sa réglementation spécifique et son niveau de gestion requis — avant de calculer le moindre rendement.
+  </div>
+
+  <!-- Transition vers 2.2 -->
+  <div class="section-header" style="margin-top:16px;">
+    <div class="section-num">→ Section 2.2</div>
+    <div class="section-title" style="font-size:13pt; border-color:#94a3b8; color: var(--muted);">L'immobilier de bureaux — entre prime et flexibilité</div>
+  </div>
+  <p>
+    Après le résidentiel, le marché qui fait le plus parler de lui depuis 2020 : les bureaux. Télétravail, flex office, reconversion — ce segment est en pleine redéfinition structurelle. C'est l'objet de la section 2.2.
+  </p>
+
+  <div class="page-footer">
+    <div class="footnotes">
+      <p id="fn18-1"><sup>23</sup> Office fédéral du logement (OFL), <em>Vue d'ensemble du logement en Suisse</em>, 2023. Part du logement social dans le parc résidentiel suisse.</p>
+      <p id="fn18-2"><sup>24</sup> Wohnbaugenossenschaften Schweiz (WBG), <em>Statistiques des coopératives de logement</em>, 2023. Part de marché et nombre de logements coopératifs par ville.</p>
+      <p id="fn18-3"><sup>25</sup> Loi fédérale sur les résidences secondaires (LRS), RS 702, entrée en vigueur le 1er janvier 2016. Issue de l'initiative populaire « Pour en finir avec les constructions envahissantes de résidences secondaires » (acceptée le 11 mars 2012).</p>
+    </div>
+    <span>Page 18</span>
+  </div>
+</div>
+
+</body>
+</html>
