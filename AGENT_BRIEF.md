@@ -298,16 +298,17 @@ Chaque bloc = 2 à 3 sections du markdown → 2 à 4 pages HTML.
 | 17–18 | Section 2.1 (résidentiel, 13 sous-types) | ✅ |
 | 19 | Section 2.2 (bureaux, 11 sous-points) | ✅ |
 | 20 | Section 2.3 (retail, 12 sous-points) | ✅ |
-| 21–22 | Section 2.4 (logistique) + 2.5 (hôtellerie) | 🔄 prochaine |
-| 23–24 | Section 2.6 (santé) + 2.7 (alternatif) | ⏳ |
+| 21 | Section 2.4 (logistique &amp; industriel, 14 sous-points) | ✅ |
+| 22 | Section 2.5 (hôtellerie &amp; tourisme, 13 sous-points) | ✅ |
+| 23–24 | Section 2.6 (santé) + 2.7 (alternatif) | 🔄 prochaine |
 | 25–26 | Section 2.8 (public) + 2.9 (tableau comparatif) | ⏳ |
 
 ---
 
 ## 9. NUMÉROTATION DES FOOTNOTES
 
-Dernière footnote utilisée : **n° 31** (Marché du commerce en ligne Suisse 2023 — page 20)  
-Prochaine footnote à utiliser : **n° 32**
+Dernière footnote utilisée : **n° 38** (Lex Weber / résidences secondaires — page 22)  
+Prochaine footnote à utiliser : **n° 39**
 
 ---
 
@@ -330,12 +331,10 @@ Prochaine footnote à utiliser : **n° 32**
 
 ## 11. PROCHAINE TÂCHE IMMÉDIATE
 
-**Bloc 3 — Sections 2.4 et 2.5**
+**Bloc 4 — Sections 2.6 et 2.7** (pages 23–24)
 
-**2.4 Immobilier logistique et industriel** (14 sous-points) :
-`entrepôts, plateformes logistiques, dernier kilomètre, entrepôts frigorifiques, locaux industriels, ateliers, usines, zones d'activités, accès autoroutier, hauteur libre, quais de chargement, automatisation, e-commerce, disponibilité foncière`
+Consulter `manuel-immobilier.md` pour la liste exacte des sous-points de 2.6
+(immobilier de santé) et 2.7 (immobilier alternatif). Convertir chaque sous-point,
+sourcer chaque chiffre, lancer `python3 tools/validate_manual.py` avant la PR.
 
-**2.5 Immobilier hôtelier et touristique** (13 sous-points) :
-`hôtels, appart-hôtels, résidences touristiques, resorts, chalets, Airbnb/courte durée, stations alpines, marchés saisonniers, taux d'occupation, RevPAR, dépendance au tourisme, risque réglementaire, risque de saisonnalité`
-
-Estimation : **2 pages** (page 21 pour 2.4, page 22 pour 2.5). Reprendre footnotes à n° 32, pages à 21.
+Reprendre footnotes à **n° 39**, pages à **23**.

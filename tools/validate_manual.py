@@ -57,6 +57,12 @@ def get_body(html: str) -> str:
     return m.group(1) if m else html
 
 
+def strip_comments(s: str) -> str:
+    """Retire les commentaires HTML : un code/élément ne compte que s'il est
+    réellement visible dans le contenu, pas seulement annoté en commentaire."""
+    return re.sub(r"<!--.*?-->", " ", s, flags=re.S)
+
+
 # --------------------------------------------------------------------------- #
 # 1 & 2 — Footnotes
 # --------------------------------------------------------------------------- #
@@ -150,16 +156,30 @@ def html_sections_present(body: str) -> set[str]:
     return present
 
 
+def covered_codes(body: str) -> set[str]:
+    """Codes X.X.Z couverts par le HTML : soit présents littéralement, soit
+    inclus dans un en-tête de plage « X.X.A — X.X.B » (tirets - – —)."""
+    covered: set[str] = set()
+    for code in re.findall(r"(?<!\d)(\d+\.\d+\.\d+)(?!\d)", body):
+        covered.add(code)
+    range_re = re.compile(
+        r"(\d+)\.(\d+)\.(\d+)\s*[-\u2013\u2014]\s*(\d+)\.(\d+)\.(\d+)"
+    )
+    for a1, b1, c1, a2, b2, c2 in range_re.findall(body):
+        if (a1, b1) == (a2, b2) and int(c1) <= int(c2):
+            for z in range(int(c1), int(c2) + 1):
+                covered.add(f"{a1}.{b1}.{z}")
+    return covered
+
+
 def check_subpoints(body: str, md: str) -> list[str]:
     errors: list[str] = []
     md_sections = parse_md_subpoints(md)
     present = html_sections_present(body)
-    # texte brut du HTML pour la recherche de codes
+    covered = covered_codes(body)
     for sec in sorted(present, key=lambda s: tuple(int(x) for x in s.split("."))):
         for code in md_sections.get(sec, []):
-            # le code doit apparaître tel quel (ex. "2.2.7") dans le HTML
-            pattern = re.escape(code) + r"(?!\d)"
-            if not re.search(pattern, body):
+            if code not in covered:
                 errors.append(f"[sous-point] manquant dans le HTML : {code}")
     return errors
 
@@ -232,7 +252,7 @@ def main() -> int:
 
     html = read(args.html)
     md = read(args.md) if os.path.isfile(args.md) else ""
-    body = get_body(html)
+    body = strip_comments(get_body(html))
 
     errors: list[str] = []
     errors += check_source_present(args.md)
