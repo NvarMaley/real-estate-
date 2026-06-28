@@ -282,8 +282,9 @@ Chaque bloc = 2 à 3 sections du markdown → 2 à 4 pages HTML.
 | 15 | Section 1.5 (système social) + clôture Ch.1 | ✅ |
 | 16 | Opener Chapitre 2 | ✅ |
 | 17–18 | Section 2.1 (résidentiel, 13 sous-types) | ✅ |
-| 19–20 | Section 2.2 (bureaux) + 2.3 (retail) | 🔄 en cours |
-| 21–22 | Section 2.4 (logistique) + 2.5 (hôtellerie) | ⏳ |
+| 19 | Section 2.2 (bureaux, 11 sous-points) | ✅ |
+| 20 | Section 2.3 (retail, 12 sous-points) | ✅ |
+| 21–22 | Section 2.4 (logistique) + 2.5 (hôtellerie) | 🔄 prochaine |
 | 23–24 | Section 2.6 (santé) + 2.7 (alternatif) | ⏳ |
 | 25–26 | Section 2.8 (public) + 2.9 (tableau comparatif) | ⏳ |
 
@@ -291,8 +292,8 @@ Chaque bloc = 2 à 3 sections du markdown → 2 à 4 pages HTML.
 
 ## 9. NUMÉROTATION DES FOOTNOTES
 
-Dernière footnote utilisée : **n° 25** (Lex Weber, LRS RS 702 — page 18)  
-Prochaine footnote à utiliser : **n° 26**
+Dernière footnote utilisée : **n° 31** (Marché du commerce en ligne Suisse 2023 — page 20)  
+Prochaine footnote à utiliser : **n° 32**
 
 ---
 
@@ -315,12 +316,12 @@ Prochaine footnote à utiliser : **n° 26**
 
 ## 11. PROCHAINE TÂCHE IMMÉDIATE
 
-**Bloc 2 — Sections 2.2 et 2.3**
+**Bloc 3 — Sections 2.4 et 2.5**
 
-**2.2 Immobilier de bureaux** (11 sous-points) :
-`prime, secondaires, flex, coworking, sièges, multi-locataires, mono-locataire, obsolètes, reconversion, télétravail, ESG`
+**2.4 Immobilier logistique et industriel** (14 sous-points) :
+`entrepôts, plateformes logistiques, dernier kilomètre, entrepôts frigorifiques, locaux industriels, ateliers, usines, zones d'activités, accès autoroutier, hauteur libre, quais de chargement, automatisation, e-commerce, disponibilité foncière`
 
-**2.3 Immobilier commercial / retail** (12 sous-points) :
-`high street, centres commerciaux, retail parks, proximité, restauration, supermarchés, luxe, pieds d'immeuble, loyers fixes, loyers variables, e-commerce, flux piétons`
+**2.5 Immobilier hôtelier et touristique** (13 sous-points) :
+`hôtels, appart-hôtels, résidences touristiques, resorts, chalets, Airbnb/courte durée, stations alpines, marchés saisonniers, taux d'occupation, RevPAR, dépendance au tourisme, risque réglementaire, risque de saisonnalité`
 
-Estimation : **2 pages** (page 19 pour 2.2, page 20 pour 2.3)
+Estimation : **2 pages** (page 21 pour 2.4, page 22 pour 2.5). Reprendre footnotes à n° 32, pages à 21.
