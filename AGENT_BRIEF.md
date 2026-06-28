@@ -18,7 +18,21 @@ Analyse + Plan + Prompt  →    Implémentation + Tests + PR   →    Review de 
 - **Cascade** review la PR et applique les corrections.
 - **`AGENTS.md`** (racine du projet) contient les règles lues automatiquement par Devin Local/Desktop.
 
----
+### Garde-fou automatique (obligatoire avant toute PR)
+
+Avant de soumettre un bloc, lancer :
+
+```
+python3 tools/validate_manual.py
+```
+
+Le script vérifie : footnotes (références ↔ ancres, numérotation continue),
+numéros de page séquentiels, présence de tous les sous-points `X.X.Z` du
+markdown pour les sections traitées, classes CSS valides, et signale les
+chiffres potentiellement non sourcés. La **CI GitHub Actions**
+(`.github/workflows/validate.yml`) relance ce contrôle sur chaque PR : une PR
+non conforme est bloquée. Exécuter avec `--strict` pour rendre les
+avertissements bloquants en local.
 
 ---
 
